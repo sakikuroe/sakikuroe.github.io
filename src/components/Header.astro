@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import { buildNavTree } from '../utils/buildNavTree';
+
+const base = import.meta.env.BASE_URL;
+const entries = await getCollection('pages');
+const navItems = buildNavTree(entries, base);
+---
+
+<header class="container">
+  <nav>
+    <ul>
+      <li><strong><a href={base}>Home</a></strong></li>
+    </ul>
+    <ul>
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

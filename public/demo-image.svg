@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
+  <rect width="600" height="200" fill="#5b7fc7"/>
+  <circle cx="120" cy="100" r="60" fill="#ffffff" opacity="0.3"/>
+  <circle cx="480" cy="100" r="80" fill="#ffffff" opacity="0.2"/>
+  <text x="300" y="108" font-family="sans-serif" font-size="28" fill="#ffffff" text-anchor="middle">Demo Image (600 × 200)</text>
+</svg>

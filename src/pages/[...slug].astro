@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildNavTree, titleFromSlug } from '../utils/buildNavTree';
+import type { NavRow } from '../utils/buildNavTree';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+
+  const pagePaths = entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+
+  // トップレベルディレクトリごとに、配下ページをツリー表示する一覧ページを生成する
+  const navItems = buildNavTree(entries, import.meta.env.BASE_URL);
+  const dirPaths = navItems
+    .filter((item) => item.kind === 'dir')
+    .map((item) => ({
+      params: { slug: item.slug },
+      props: { dirLabel: item.label, dirRows: item.rows },
+    }));
+
+  return [...pagePaths, ...dirPaths];
+}
+
+interface Props {
+  entry?: CollectionEntry<'pages'>;
+  dirLabel?: string;
+  dirRows?: NavRow[];
+}
+
+const { entry, dirLabel, dirRows } = Astro.props;
+
+const Content = entry ? (await render(entry)).Content : null;
+const title = entry
+  ? (entry.data.title ?? titleFromSlug(entry.id.split('/').pop() ?? entry.id))
+  : dirLabel!;
+---
+
+<BaseLayout title={title}>
+  <article>
+    {Content && <Content />}
+    {
+      dirRows && (
+        <>
+          <h1>{dirLabel}</h1>
+          <ul class="nav-tree">
+            {dirRows.map((row) =>
+              row.kind === 'heading' ? (
+                <li class="nav-heading" style={`--nav-depth: ${row.depth}`}>
+                  {row.label}
+                </li>
+              ) : (
+                <li style={`--nav-depth: ${row.depth}`}>
+                  <a href={row.href}>{row.label}</a>
+                </li>
+              ),
+            )}
+          </ul>
+        </>
+      )
+    }
+  </article>
+</BaseLayout>

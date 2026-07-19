@@ -1,0 +1,37 @@
+/*
+ * Pico の CSS 変数 (--pico-*) の上書きはこのファイルで行う。
+ * 例:
+ *   :root {
+ *     --pico-font-family: sans-serif;
+ *   }
+ */
+
+/* ディレクトリ一覧ページのツリー表示:
+   サブディレクトリ見出し(非リンク)と、深さに応じた字下げ */
+ul.nav-tree {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.nav-tree li {
+  padding-left: calc(var(--nav-depth, 0) * 1.5rem);
+}
+
+ul.nav-tree li.nav-heading {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--pico-muted-color);
+}
+
+/* Shiki のライト/ダーク両対応 (dual themes):
+   ダークモード時は --shiki-dark 変数の色に切り替える */
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
