@@ -21,9 +21,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
       - run: npm ci
+      # Containerfile の release ステージと同じ手順(フォント取得+サブセット)。
+      # GitHub-hosted runner に podman が既定で入っていないため、
+      # ローカルの ./build.sh release とは別にネイティブに実行する
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3'
+      - run: pip install --no-cache-dir fonttools brotli
+      - run: |
+          curl -fsSL -o /tmp/fonts.zip \
+            https://github.com/sakikuroe/rounded-noto-sans-cjk/releases/download/v0.1.0/rounded-noto-sans-cjk-v0.1.0.zip
+          mkdir -p /tmp/fonts
+          unzip -q /tmp/fonts.zip -d /tmp/fonts
+      - run: ./scripts/subset-fonts.sh /tmp/fonts src/assets/fonts
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
