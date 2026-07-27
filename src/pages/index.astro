@@ -1,13 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<BaseLayout title="Home">
+<BaseLayout>
   <article>
-    <h1>ようこそ</h1>
+    <h1>{SITE_TITLE}</h1>
     <p>
-      このサイトは Astro と Pico.css で構築された個人サイトです。
-      コンテンツはすべて Markdown で管理されており、ヘッダーのナビゲーションから各ページへ移動できます。
+      Rust で競技プログラミングをやっています。数学や機械学習にも興味があります。
     </p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="https://x.com/sakikuroe">X</a></li>
+      <li><a href="https://github.com/sakikuroe">GitHub</a></li>
+      <li>
+        <a href="https://atcoder.jp/users/sakikuroe">AtCoder</a>
+        <a href="https://atcoder.jp/users/sakikuroe">
+          <img
+            src="https://img.shields.io/endpoint?url=https%3A%2F%2Fatcoder-badges.now.sh%2Fapi%2Fatcoder%2Fjson%2Fsakikuroe"
+            alt="sakikuroe"
+          />
+        </a>
+      </li>
+      <li><a href="https://qiita.com/SakiKuroe">Qiita</a></li>
+      <li><a href="https://mathlog.info/users/2763/articles">Mathlog</a></li>
+    </ul>
   </article>
 </BaseLayout>
