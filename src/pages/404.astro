@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const home = base.endsWith('/') ? base : `${base}/`;
+---
+
+<BaseLayout title="ページが見つかりません">
+  <article>
+    <h1>404</h1>
+    <p>お探しのページは見つかりませんでした。移動または削除された可能性があります。</p>
+    <p><a href={home}>トップへ戻る</a></p>
+  </article>
+</BaseLayout>

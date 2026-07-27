@@ -1,0 +1,28 @@
+---
+import type { DirNode } from '../utils/buildNavTree';
+import NavTree from './NavTree.astro';
+
+interface Props {
+  node: DirNode;
+}
+
+const { node } = Astro.props;
+---
+
+<ul class="nav-tree">
+  {
+    node.pages.map((page) => (
+      <li>
+        <a href={page.href}>{page.label}</a>
+      </li>
+    ))
+  }
+  {
+    node.dirs.map((dir) => (
+      <li class="nav-dir">
+        <span class="nav-heading">{dir.label}</span>
+        <NavTree node={dir} />
+      </li>
+    ))
+  }
+</ul>

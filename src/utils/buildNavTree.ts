@@ -1,24 +1,30 @@
 import type { CollectionEntry } from 'astro:content';
 
-/** ドロップダウン内の1行: サブディレクトリ見出し(非リンク)またはページリンク */
-export type NavRow =
-  | { kind: 'heading'; label: string; depth: number }
-  | { kind: 'link'; label: string; href: string; depth: number };
+export interface PageLink {
+  label: string;
+  href: string;
+}
+
+/** ディレクトリのノード。1ノード = ツリー一覧ページ1枚に対応する */
+export interface DirNode {
+  /** コレクション上のパス (例: 'notes/linux') */
+  slug: string;
+  label: string;
+  pages: PageLink[];
+  dirs: DirNode[];
+}
 
 /** ヘッダーのトップレベル項目: 単体ページ、または一覧ページを持つディレクトリ */
 export type NavItem =
   | { kind: 'page'; label: string; href: string }
-  | { kind: 'dir'; label: string; href: string; slug: string; rows: NavRow[] };
+  | { kind: 'dir'; label: string; href: string; node: DirNode };
 
-interface TreeNode {
-  pages: { label: string; href: string }[];
-  dirs: Map<string, TreeNode>;
-}
-
-/** frontmatter に title が無い場合、ファイル名から表示名を導出する */
+/** frontmatter に title が無い場合、ファイル名/ディレクトリ名から表示名を導出する */
 export function titleFromSlug(slug: string): string {
-  const words = slug.replace(/[-_]+/g, ' ').trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return slug
+    .replace(/[-_]+/g, ' ')
+    .trim()
+    .replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 }
 
 function entryTitle(entry: CollectionEntry<'pages'>): string {
@@ -27,33 +33,36 @@ function entryTitle(entry: CollectionEntry<'pages'>): string {
   return titleFromSlug(lastSegment);
 }
 
-function entryHref(entry: CollectionEntry<'pages'>, base: string): string {
-  return `${base.replace(/\/$/, '')}/${entry.id}/`;
+function stripTrailingSlash(base: string): string {
+  return base.replace(/\/$/, '');
 }
 
-function newNode(): TreeNode {
+interface MutableNode {
+  pages: PageLink[];
+  dirs: Map<string, MutableNode>;
+}
+
+function newNode(): MutableNode {
   return { pages: [], dirs: new Map() };
 }
 
-/** ツリーを深さ優先でフラットな行リストに変換する(直下ページ→サブディレクトリの順) */
-function flatten(node: TreeNode, depth: number, rows: NavRow[]): void {
-  const pages = [...node.pages].sort((a, b) => a.label.localeCompare(b.label));
-  for (const page of pages) {
-    rows.push({ kind: 'link', label: page.label, href: page.href, depth });
-  }
-  const dirNames = [...node.dirs.keys()].sort((a, b) => a.localeCompare(b));
-  for (const name of dirNames) {
-    rows.push({ kind: 'heading', label: name, depth });
-    flatten(node.dirs.get(name)!, depth + 1, rows);
-  }
+const compare = (a: string, b: string) => a.localeCompare(b, 'ja');
+
+function toDirNode(name: string, slug: string, node: MutableNode): DirNode {
+  const pages = [...node.pages].sort((a, b) => compare(a.label, b.label));
+  const dirs = [...node.dirs.entries()]
+    .map(([childName, child]) => toDirNode(childName, `${slug}/${childName}`, child))
+    .sort((a, b) => compare(a.label, b.label));
+  return { slug, label: titleFromSlug(name), pages, dirs };
 }
 
 /**
  * コンテンツ全エントリの id(パス)からヘッダーナビゲーションを構築する。
- * トップレベルの単体 md は直接リンク、ディレクトリは配下全階層の行リストを持つ。
+ * トップレベルの単体 md は直接リンク、ディレクトリは一覧ページへのリンクになる。
  */
 export function buildNavTree(entries: CollectionEntry<'pages'>[], base: string): NavItem[] {
   const root = newNode();
+  const prefix = stripTrailingSlash(base);
 
   for (const entry of entries) {
     const segments = entry.id.split('/');
@@ -62,7 +71,7 @@ export function buildNavTree(entries: CollectionEntry<'pages'>[], base: string):
       if (!node.dirs.has(dir)) node.dirs.set(dir, newNode());
       node = node.dirs.get(dir)!;
     }
-    node.pages.push({ label: entryTitle(entry), href: entryHref(entry, base) });
+    node.pages.push({ label: entryTitle(entry), href: `${prefix}/${entry.id}/` });
   }
 
   const items: NavItem[] = [];
@@ -70,16 +79,27 @@ export function buildNavTree(entries: CollectionEntry<'pages'>[], base: string):
     items.push({ kind: 'page', label: page.label, href: page.href });
   }
   for (const [name, node] of root.dirs) {
-    const rows: NavRow[] = [];
-    flatten(node, 0, rows);
+    const dirNode = toDirNode(name, name, node);
     items.push({
       kind: 'dir',
-      label: name,
-      href: `${base.replace(/\/$/, '')}/${name}/`,
-      slug: name,
-      rows,
+      label: dirNode.label,
+      href: `${prefix}/${name}/`,
+      node: dirNode,
     });
   }
-  items.sort((a, b) => a.label.localeCompare(b.label));
+  items.sort((a, b) => compare(a.label, b.label));
   return items;
+}
+
+/** 中間階層を含む全ディレクトリノードを列挙する(一覧ページの生成用) */
+export function collectDirNodes(items: NavItem[]): DirNode[] {
+  const result: DirNode[] = [];
+  const walk = (node: DirNode) => {
+    result.push(node);
+    node.dirs.forEach(walk);
+  };
+  for (const item of items) {
+    if (item.kind === 'dir') walk(item.node);
+  }
+  return result;
 }

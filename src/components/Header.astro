@@ -1,16 +1,40 @@
 ---
 import { getCollection } from 'astro:content';
 import { buildNavTree } from '../utils/buildNavTree';
+import { SITE_TITLE } from '../consts';
 
 const base = import.meta.env.BASE_URL;
+const home = base.endsWith('/') ? base : `${base}/`;
 const entries = await getCollection('pages');
 const navItems = buildNavTree(entries, base);
 ---
 
-<header class="container">
-  <nav>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position: absolute">
+  <filter id="header-glass-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <!-- R/G/B チャンネルをそれぞれ抽出し、互い違いの方向にずらしてから
+         screen で合成しなおすことで、背景全体を通した色収差(チャンネル
+         ずれ)を作る。各チャンネル抽出後は他チャンネルが 0(黒)になる
+         ため、screen(黒, x) = x の性質でそのまま重ね合わせても混ざらず
+         正しく色が再構成される(背景の明暗に依存しない) -->
+    <feColorMatrix in="SourceGraphic" type="matrix"
+      values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
+    <feOffset in="red" dx="-3" dy="-2" result="redOffset" />
+
+    <feColorMatrix in="SourceGraphic" type="matrix"
+      values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
+
+    <feColorMatrix in="SourceGraphic" type="matrix"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
+    <feOffset in="blue" dx="3" dy="2" result="blueOffset" />
+
+    <feBlend in="redOffset" in2="green" mode="screen" result="rg" />
+    <feBlend in="rg" in2="blueOffset" mode="screen" result="chromatic" />
+  </filter>
+</svg>
+<header>
+  <nav class="container">
     <ul>
-      <li><strong><a href={base}>Home</a></strong></li>
+      <li><strong><a href={home}>{SITE_TITLE}</a></strong></li>
     </ul>
     <ul>
       {

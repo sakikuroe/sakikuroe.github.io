@@ -1,37 +1,442 @@
 /*
- * Pico の CSS 変数 (--pico-*) の上書きはこのファイルで行う。
- * 例:
- *   :root {
- *     --pico-font-family: sans-serif;
- *   }
+ * Pico の CSS 変数 (--pico-*) の上書きと、サイト独自の最小限のスタイル。
+ * Pico 本体は編集しない。
  */
 
-/* ディレクトリ一覧ページのツリー表示:
-   サブディレクトリ見出し(非リンク)と、深さに応じた字下げ */
+/* ---- Webフォント ----
+   Rounded Noto Sans/Code CJK JP (https://github.com/sakikuroe/rounded-noto-sans-cjk)
+   JIS X 0208 相当にサブセットした woff2 を自前配信する。
+   相対 URL は Vite が解決し、base 設定時も正しいパスになる */
+@font-face {
+  font-family: 'Rounded Noto Sans CJK JP';
+  src: url('../assets/fonts/RoundedNotoSansCJKJP-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rounded Noto Sans CJK JP';
+  src: url('../assets/fonts/RoundedNotoSansCJKJP-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rounded Noto Code CJK JP';
+  src: url('../assets/fonts/RoundedNotoCodeCJKJP-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rounded Noto Code CJK JP';
+  src: url('../assets/fonts/RoundedNotoCodeCJKJP-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- 基本トーン ---- */
+:root {
+  --pico-font-family-sans-serif:
+    'Rounded Noto Sans CJK JP', system-ui, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans CJK JP',
+    sans-serif, var(--pico-font-family-emoji);
+  --pico-font-family-monospace:
+    'Rounded Noto Code CJK JP', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+    var(--pico-font-family-emoji);
+  --pico-line-height: 1.8; /* 和文向けに行間を広めに */
+  --pico-border-radius: 0.15rem;
+  /* 行間 1.8 に釣り合う段落間隔。本文 1rem に対する 1.25em 相当
+     (Tailwind Typography の比率に準拠) */
+  --pico-typography-spacing-vertical: 1.25rem;
+}
+
+/* 太字は本文色より 10% 明るい色にして、色でも軽い強調をつける */
+strong,
+b {
+  color: color-mix(in srgb, var(--pico-color) 90%, white 10%);
+}
+
+/* 影は全廃(フラット)。セレクタは Pico のテーマ定義と同じ詳細度にして
+   ライト/ダーク両方で確実に上書きする */
+:root:not([data-theme]),
+:root[data-theme] {
+  --pico-box-shadow: none;
+  --pico-card-box-shadow: none;
+  --pico-dropdown-box-shadow: none;
+}
+
+/* ---- レイアウト ----
+   本文幅は読み物の定番 42rem (672px)。
+   Pico のコンテナはブレークポイントごとに広がるのでまとめて上書きする */
+.container {
+  max-width: 42rem;
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+/* ヘッダーは小さく静かに。本文との間に大きく余白を取る。
+   スクロールに追従して固定するため、余白は margin ではなく padding にする
+   (margin だと背景色がその範囲まで届かず、下のコンテンツが透けて見える)。
+   ヘッダーの縦の余白は --header-block-spacing 1箇所にまとめる。
+   nav li の縦 padding は Pico 既定で 1rem あり、header 自身の padding より
+   支配的にヘッダーの高さを決めるため、同じ値を参照させて連動させる。
+
+   ガラス風の表現は半透明の背景 + backdrop-filter の blur/saturate。
+   これがすべてのブラウザ共通の見た目になる。どちらも単調ではなく、
+   上端が濃く下端で完全に消える縦グラデーションにして、本文へ向かって
+   自然に溶けるようにしている。ヘッダーの高さを3等分した位置を上から
+   p0(上端) / p1 / p2 / p3(下端) として、それぞれ次のように変化させる:
+   - 白いヴェール: p0〜p2 は 80% の不透明度で一定、p2〜p3 で 80% → 0%。
+     header 自身の background-image に linear-gradient を敷くだけでよい
+     (色は白固定ではなく --pico-background-color を使い、ダークテーマにも
+     追従させる)
+   - ぼかし: p0〜p1 は 100% で一定、p1〜p3 で 100% → 0%。
+     backdrop-filter は値そのものをグラデーションにできないため、ぼかし
+     専用のレイヤー(::before)に分け、mask-image のグラデーションで下端に
+     向かって layer ごと消す。header 自身に mask をかけるとナビの文字まで
+     消えてしまうので、必ず背景レイヤーに分けること
+
+   そのうえで Chromium 系にだけ、Header.astro に埋め込んだ SVG フィルター
+   (#header-glass-filter)を backdrop-filter に重ねて色収差を足している。
+   このフィルターは R/G/B チャンネルを水平方向(左/右)にずらして screen で
+   合成しなおすもので、ヘッダー越しに見える背景全体が色収差を帯びる。
+
+   backdrop-filter に SVG フィルターを渡して意図通り動くのは Chromium 系
+   だけ。Firefox は url() を無視するどころか、スクロールする backdrop に
+   対して縦に流れたような描画崩れを起こす(実機で確認)。そのため Firefox
+   には url() 入りの backdrop-filter を渡さない。
+   判定には Firefox(Gecko)だけが認識するベンダープレフィックス付き
+   プロパティ -moz-appearance の有無を使う(Chromium はこのプロパティ
+   自体を知らないため @supports が確実に false になる)。
+   @supports (backdrop-filter: url(...)) では判定できない。実機の Firefox
+   で検証したところ「SUPPORTED」と誤って返るため — @supports は構文として
+   値を書けるかだけを見ており、実行時に本当に適用できるかは見ていない。
+   なお Gecko 以外で url() を解釈できないブラウザ(Safari など未検証)は、
+   その宣言自体が無効値として捨てられ、上のベースの blur/saturate だけが
+   残るので、色収差なしの素直なガラスになる。
+
+   isolation: isolate は付けない。backdrop-filter を isolation で
+   ネストしたスタッキングコンテキストに閉じ込めると Firefox で描画が
+   壊れる既知の不具合がある
+   (https://bugzilla.mozilla.org/show_bug.cgi?id=1804429)。
+   position: sticky + z-index だけで独自のスタッキングコンテキストは
+   作られるため isolation は元々不要でもある */
+body > header {
+  --header-block-spacing: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-block: var(--header-block-spacing);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--pico-background-color) 80%, transparent) 0%,
+    color-mix(in srgb, var(--pico-background-color) 80%, transparent) 66.667%,
+    transparent 100%
+  );
+}
+
+/* ぼかし専用のレイヤー。マスクで下端に向かってぼかしごと消していく */
+body > header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(2px) saturate(140%);
+  -webkit-backdrop-filter: blur(2px) saturate(140%);
+  mask-image: linear-gradient(to bottom, black 0%, black 33.333%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 33.333%, transparent 100%);
+}
+
+/* Chromium 系だけ色収差を足す (Firefox = Gecko を除外) */
+@supports not (-moz-appearance: none) {
+  body > header::before {
+    backdrop-filter: url('#header-glass-filter') blur(2px) saturate(140%);
+    -webkit-backdrop-filter: url('#header-glass-filter') blur(2px) saturate(140%);
+  }
+}
+
+
+body > header nav {
+  font-size: 0.95rem;
+  --pico-nav-element-spacing-vertical: var(--header-block-spacing);
+}
+
+body > header nav a {
+  color: var(--pico-muted-color);
+}
+
+body > header nav a:hover,
+body > header nav a:focus {
+  color: var(--pico-color);
+}
+
+body > header nav strong a {
+  color: var(--pico-color);
+}
+
+main {
+  padding-bottom: 6rem;
+}
+
+/* 記事はカード(箱)に入れず、地の上に直接置く */
+main article {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+/* ---- タイポグラフィ ----
+   見出しは控えめなサイズにし、余白は「上に大きく・下に小さく」の
+   非対称にしてセクションのまとまりを作る。
+   色は h1-h6 すべて --pico-h1-color に揃える(Pico は既定で
+   h1 だけ少し濃く、h2-h6 は本文と同色にしているが、それだと
+   区別しにくいため統一する) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--pico-h1-color);
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-left: -0.1em; /* サイドベアリング分の左ズレを打ち消す */
+}
+h2 {
+  font-size: 1.35rem;
+  margin-left: -0.07em;
+}
+h3 {
+  font-size: 1.15rem;
+  margin-left: -0.01em;
+}
+h4 {
+  font-size: 1.05rem;
+}
+h5,
+h6 {
+  font-size: 1rem;
+}
+
+article h1 {
+  margin-bottom: 2rem;
+}
+article h2 {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+article h4,
+article h5,
+article h6 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 複数行になった見出しの行の長さを揃える */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  letter-spacing: 0.02em; /* 和文見出しはわずかに字間を空ける */
+}
+
+/* コードブロック: 背景を透過にし、細い枠線と四隅の角飾りで縁取る。
+   background-color は Shiki が <pre> に直接インライン指定するため
+   !important で打ち消す必要がある。padding は Pico が既に pre > code に
+   持たせている(pre 自体には無い)ので、その値を上書きする形にする
+   (pre 側にも足すと二重になる)。
+
+   枠線と角飾りはどちらも border プロパティではなく background の
+   グラデーションで描く。border(別の描画パス)と混在させると、要素が
+   半端な位置(サブピクセル)にあるときに両者がわずかにズレて見えるため、
+   同じ仕組みに統一して確実に中心を揃える。
+   ::before が横方向(上下の枠線と角飾りの横棒)、::after が縦方向
+   (左右の枠線と角飾りの縦棒)を受け持つ。
+
+   枠線と角飾りの寸法・色は Code → PNG ツール
+   (src/components/CodeImageTool.astro)の枠飾りと完全に同じ値にしてある。
+   サイト上のコードブロックと、そのツールが書き出す画像とで見た目を
+   一致させるため。片方だけ変えないこと。
+   色はテーマ変数から算出せず直値にしている。算出値にすると両者がわずかに
+   ズレるうえ、書き出し画像側は Canvas に直値で描くので揃えようがないため。
+   なお影(box-shadow)は本文中では付けない。ツールが書き出す画像は単体で
+   見るものなので影を付けるが、本文に並ぶコードブロックでは邪魔になる。
+
+   横スクロールは pre ではなく内側の code に持たせる。Pico の既定では pre が
+   overflow: auto なのだが、そのままだと inset の負値ではみ出した角飾りが
+   「スクロールできる領域」と見なされ、コードが短くてもスクロールバーが
+   出てしまう。ツール側も同じ理由で、枠を描く要素は overflow: visible にし、
+   スクロールは内側の要素に任せている */
+pre {
+  --pre-corner-size: 20px;
+  --pre-corner-line: 3px;
+  --pre-corner-color: #6f6f6f;
+  --pre-border-width: 1px;
+  --pre-border-color: #aaa;
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background-color: transparent !important;
+  box-shadow: none;
+  overflow: visible;
+  margin-top: 1em;
+  margin-bottom: 1.5em;
+}
+pre::before,
+pre::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+}
+pre::before {
+  background:
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) top 0 left 0 / var(--pre-corner-size) var(--pre-corner-line) no-repeat,
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) top 0 right 0 / var(--pre-corner-size) var(--pre-corner-line) no-repeat,
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) bottom 0 left 0 / var(--pre-corner-size) var(--pre-corner-line) no-repeat,
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) bottom 0 right 0 / var(--pre-corner-size) var(--pre-corner-line) no-repeat,
+    linear-gradient(var(--pre-border-color), var(--pre-border-color)) top 1px left 0 / 100% var(--pre-border-width) no-repeat,
+    linear-gradient(var(--pre-border-color), var(--pre-border-color)) bottom 1px left 0 / 100% var(--pre-border-width) no-repeat;
+}
+pre::after {
+  background:
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) top 0 left 0 / var(--pre-corner-line) var(--pre-corner-size) no-repeat,
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) top 0 right 0 / var(--pre-corner-line) var(--pre-corner-size) no-repeat,
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) bottom 0 left 0 / var(--pre-corner-line) var(--pre-corner-size) no-repeat,
+    linear-gradient(var(--pre-corner-color), var(--pre-corner-color)) bottom 0 right 0 / var(--pre-corner-line) var(--pre-corner-size) no-repeat,
+    linear-gradient(var(--pre-border-color), var(--pre-border-color)) top 0 left 1px / var(--pre-border-width) 100% no-repeat,
+    linear-gradient(var(--pre-border-color), var(--pre-border-color)) top 0 right 1px / var(--pre-border-width) 100% no-repeat;
+}
+pre > code {
+  padding: 1.146rem 1.458rem;
+  line-height: 1.65; /* 本文の行間 1.8 を継承すると間延びするので詰める */
+  overflow-x: auto; /* 長い行はここでスクロールさせる (pre 側は visible) */
+}
+
+/* インラインコード: Pico の既定は上下左右 0.375rem 均等で縦に大きすぎるため
+   切り詰める。pre > code は上のルール(セレクタの詳細度が高い)が
+   優先されるのでここでは影響しない */
+code {
+  padding: 0.05em 0.4em;
+}
+
+/* テーブル: 縦線・行ごとの罫線を無くし、天地とヘッダー直下の罫だけにする。
+   border-collapse・背景色・th の太字は Pico の既定で既に同等なので
+   重複させていない。太さはすべて 1px に統一し、階層は色の濃淡で表現する
+   (太さの差はブラウザのヒンティングで丸められて見分けがつかなくなる
+   ことがあるが、色の濃淡ならその心配がない)。
+   罫線は Pico のテーブル罫線色に「背景と対照的な色」(--pico-contrast) を
+   混ぜて濃さの階層をつける。天地は 35%、ヘッダー直下(中間)は 15% */
+article table {
+  --table-rule-strong: color-mix(in srgb, var(--pico-table-border-color) 65%, var(--pico-contrast) 35%);
+  border-top: 1px solid var(--table-rule-strong);
+  border-bottom: 1px solid var(--table-rule-strong);
+}
+article th,
+article td {
+  border: none;
+  padding: 0.2em 1.2em;
+}
+article thead th {
+  border-bottom: 1px solid color-mix(in srgb, var(--pico-table-border-color) 85%, var(--pico-contrast) 15%);
+}
+
+/* 図版: 単体の画像段落は rehype-figures により <figure> に変換される
+   (alt テキストがそのまま <figcaption> になる)。画像は中央寄せにし、
+   キャプションは本文より小さく控えめな色にする */
+article img {
+  max-width: 100%;
+  border-radius: var(--pico-border-radius);
+}
+article figure {
+  margin-block: 2rem;
+  text-align: center;
+}
+article figure img {
+  display: block;
+  margin-inline: auto;
+}
+article figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85em;
+  color: var(--pico-muted-color);
+}
+
+/* 画像ギャラリー: 同じ段落に複数画像が並んでいる場合、
+   rehype-figures が個々を <figure> にしたうえで横に並べる */
+article .image-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+article .image-row figure {
+  flex: 1 1 200px;
+  margin-block: 0;
+}
+
+/* テーブルのキャプション: 表の直後の `Table: ...` 段落が
+   rehype-figures によって <caption> に変換される */
+article table caption {
+  caption-side: top;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  font-size: 0.85em;
+  color: var(--pico-muted-color);
+}
+
+/* 水平線 = 場面転換。前後を大きく空ける */
+article hr {
+  margin-block: 3rem;
+}
+
+/* ---- ディレクトリ一覧ページのツリー表示 ----
+   階層はネストした <ul> でマークアップする(支援技術にも階層が伝わる)。
+   見た目はマーカー・字下げとも本文の箇条書き(Pico/ブラウザ既定)と
+   同じにする(あえて独自の余白・マーカー無しにはしない) */
 ul.nav-tree {
-  list-style: none;
-  padding-left: 0;
+  margin-bottom: 0;
 }
 
-ul.nav-tree li {
-  padding-left: calc(var(--nav-depth, 0) * 1.5rem);
+ul.nav-tree li.nav-dir {
+  margin-top: 1.25rem;
 }
 
-ul.nav-tree li.nav-heading {
-  margin-top: 0.75rem;
+ul.nav-tree .nav-heading {
+  font-size: 0.9em;
   font-weight: 600;
   color: var(--pico-muted-color);
 }
 
-/* Shiki のライト/ダーク両対応 (dual themes):
-   ダークモード時は --shiki-dark 変数の色に切り替える */
+/* ---- Shiki のライト/ダーク両対応 (dual themes) ----
+   ダークモード時はトークンの文字色だけ --shiki-dark に切り替える。
+   背景は上の pre ルールで常に透過にしているのでここでは触らない */
 @media (prefers-color-scheme: dark) {
   .astro-code,
   .astro-code span {
     color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
     font-style: var(--shiki-dark-font-style) !important;
     font-weight: var(--shiki-dark-font-weight) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+/* ブラウザの印刷機能(Ctrl+P)で保存・印刷したとき、ヘッダーの
+   ナビゲーションバーは不要なので非表示にする */
+@media print {
+  body > header {
+    display: none;
   }
 }
