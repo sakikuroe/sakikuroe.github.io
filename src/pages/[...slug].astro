@@ -2,63 +2,64 @@
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { buildNavTree, titleFromSlug } from '../utils/buildNavTree';
-import type { NavRow } from '../utils/buildNavTree';
+import NavTree from '../components/NavTree.astro';
+import MarkdownPdfTool from '../components/MarkdownPdfTool.astro';
+import CodeImageTool from '../components/CodeImageTool.astro';
+import { buildNavTree, collectDirNodes, titleFromSlug } from '../utils/buildNavTree';
+import type { DirNode } from '../utils/buildNavTree';
 
 export async function getStaticPaths() {
   const entries = await getCollection('pages');
-
-  const pagePaths = entries.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
-
-  // トップレベルディレクトリごとに、配下ページをツリー表示する一覧ページを生成する
   const navItems = buildNavTree(entries, import.meta.env.BASE_URL);
-  const dirPaths = navItems
-    .filter((item) => item.kind === 'dir')
-    .map((item) => ({
-      params: { slug: item.slug },
-      props: { dirLabel: item.label, dirRows: item.rows },
-    }));
 
-  return [...pagePaths, ...dirPaths];
+  // 中間階層を含む全ディレクトリに一覧ページを生成する。
+  // 同名の .md とディレクトリが併存すると同じ URL を取り合うので、
+  // 黙って上書きせずビルドエラーにする
+  const dirNodes = collectDirNodes(navItems);
+  const entryIds = new Set(entries.map((entry) => entry.id));
+  const conflicts = dirNodes.filter((node) => entryIds.has(node.slug));
+  if (conflicts.length > 0) {
+    throw new Error(
+      `ページとディレクトリのパスが衝突しています: ${conflicts.map((node) => node.slug).join(', ')}\n` +
+        '同名の .md ファイルとディレクトリは併存できません。どちらかをリネームしてください。',
+    );
+  }
+
+  return [
+    ...entries.map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    })),
+    ...dirNodes.map((node) => ({
+      params: { slug: node.slug },
+      props: { dirNode: node },
+    })),
+  ];
 }
 
 interface Props {
   entry?: CollectionEntry<'pages'>;
-  dirLabel?: string;
-  dirRows?: NavRow[];
+  dirNode?: DirNode;
 }
 
-const { entry, dirLabel, dirRows } = Astro.props;
+const { entry, dirNode } = Astro.props;
 
 const Content = entry ? (await render(entry)).Content : null;
 const title = entry
   ? (entry.data.title ?? titleFromSlug(entry.id.split('/').pop() ?? entry.id))
-  : dirLabel!;
+  : dirNode!.label;
 ---
 
 <BaseLayout title={title}>
   <article>
     {Content && <Content />}
+    {entry?.data.tool === 'markdown-pdf' && <MarkdownPdfTool />}
+    {entry?.data.tool === 'code-image' && <CodeImageTool />}
     {
-      dirRows && (
+      dirNode && (
         <>
-          <h1>{dirLabel}</h1>
-          <ul class="nav-tree">
-            {dirRows.map((row) =>
-              row.kind === 'heading' ? (
-                <li class="nav-heading" style={`--nav-depth: ${row.depth}`}>
-                  {row.label}
-                </li>
-              ) : (
-                <li style={`--nav-depth: ${row.depth}`}>
-                  <a href={row.href}>{row.label}</a>
-                </li>
-              ),
-            )}
-          </ul>
+          <h1>{dirNode.label}</h1>
+          <NavTree node={dirNode} />
         </>
       )
     }

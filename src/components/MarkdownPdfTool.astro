@@ -1,0 +1,205 @@
+---
+// Markdown を貼り付けてブラウザ内で変換し、印刷機能で PDF として保存する
+// ツールの UI 部分。content/tools/markdown-pdf.md から frontmatter の
+// tool: markdown-pdf 経由で呼ばれる (src/pages/[...slug].astro を参照)。
+const SAMPLE = `# 見出し
+
+本文です。**太字**と \`インラインコード\` と数式 $E = mc^2$ が使えます。
+
+## コード
+
+\`\`\`rust
+fn main() {
+    println!("Hello, world!");
+}
+\`\`\`
+
+## 表
+
+| 概念 | キーワード |
+| --- | --- |
+| 所有 | \`let\` |
+| 借用 | \`&T\` |
+
+Table: 表のキャプションは直後に Table: で書きます
+
+## 数式
+
+$$
+\\int_0^\\infty e^{-x^2} dx = \\frac{\\sqrt{\\pi}}{2}
+$$
+`;
+---
+
+<div class="tool-ui">
+  <textarea id="md-input" spellcheck="false" aria-label="Markdown 入力">{SAMPLE}</textarea>
+
+  <p class="tool-actions">
+    <button id="md-export" type="button">PDF として保存</button>
+    <span id="md-status" role="status"></span>
+  </p>
+</div>
+
+<div id="md-preview"></div>
+
+<style>
+  #md-input {
+    width: 100%;
+    min-height: 18rem;
+    padding: 0.75rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    background-color: var(--pico-code-background-color);
+    color: var(--pico-color);
+    font-family: var(--pico-font-family-monospace);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    resize: vertical;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+
+  .tool-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .tool-actions button {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  #md-status {
+    color: var(--pico-muted-color);
+    font-size: 0.85em;
+  }
+
+  /* プレビューは本文と同じ体裁になるので、区切りが分かるよう罫線で仕切る */
+  #md-preview {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--pico-muted-border-color);
+  }
+
+  /* 印刷時は画面用の仕切りを消す。この指定は下の is:global 側ではなく
+     必ずスコープ付きのこちらに置くこと。Astro はスコープ付きセレクタに
+     属性を足すため詳細度が上がり、グローバル側から #md-preview を
+     上書きしようとしても負けてしまう */
+  @media print {
+    #md-preview {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* 印刷(= PDF 保存)時はプレビューだけを残す。説明文も入力欄も PDF には
+     不要なので、article 直下の兄弟をまとめて消す。スコープ付きの style だと
+     コンポーネント外の要素(Markdown 本文)を狙えないため is:global にする。
+     ヘッダーの非表示は custom.css の @media print が担当している */
+  @media print {
+    body > main > article > *:not(#md-preview) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { unified } from 'unified';
+  import remarkParse from 'remark-parse';
+  import remarkGfm from 'remark-gfm';
+  import remarkMath from 'remark-math';
+  import remarkRehype from 'remark-rehype';
+  import rehypeKatex from 'rehype-katex';
+  import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
+  import rehypeStringify from 'rehype-stringify';
+  import rehypeFigures from '../plugins/rehype-figures';
+  import { createHighlighterCore } from 'shiki/core';
+  import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+
+  const input = document.getElementById('md-input') as HTMLTextAreaElement;
+  const preview = document.getElementById('md-preview') as HTMLElement;
+  const exportButton = document.getElementById('md-export') as HTMLButtonElement;
+  const status = document.getElementById('md-status') as HTMLElement;
+
+  // Shiki は既定だと対応言語を全部バンドルしてしまい、出力が 11MB を超える。
+  // 使う言語とテーマだけを明示して読み込む。正規表現エンジンも WASM 版では
+  // なく JS 版を選び、追加のバイナリを読ませない
+  const highlighter = await createHighlighterCore({
+    themes: [
+      import('shiki/themes/github-light.mjs'),
+      import('shiki/themes/github-dark.mjs'),
+    ],
+    langs: [
+      import('shiki/langs/rust.mjs'),
+      import('shiki/langs/python.mjs'),
+      import('shiki/langs/javascript.mjs'),
+      import('shiki/langs/typescript.mjs'),
+      import('shiki/langs/bash.mjs'),
+      import('shiki/langs/json.mjs'),
+      import('shiki/langs/html.mjs'),
+      import('shiki/langs/css.mjs'),
+      import('shiki/langs/markdown.mjs'),
+      import('shiki/langs/toml.mjs'),
+      import('shiki/langs/yaml.mjs'),
+    ],
+    engine: createJavaScriptRegexEngine(),
+  });
+
+  // サイト本体のビルド時変換と同じ構成。ハイライトの結果には astro-code を
+  // 付けておく。custom.css のダークモード用ルールがそのクラスを見ているので、
+  // これだけで既存のスタイルがそのまま効く
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkMath)
+    .use(remarkRehype)
+    .use(rehypeKatex)
+    .use(rehypeShikiFromHighlighter, highlighter, {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      // 読み込んでいない言語が指定されても落とさず、素のコードブロックにする
+      fallbackLanguage: 'text',
+      transformers: [
+        {
+          pre(node: { properties: Record<string, unknown> }) {
+            const existing = String(node.properties.class ?? '');
+            node.properties.class = `${existing} astro-code`.trim();
+          },
+        },
+      ],
+    })
+    .use(rehypeFigures)
+    .use(rehypeStringify)
+    .freeze();
+
+  let renderToken = 0;
+
+  async function render() {
+    const token = ++renderToken;
+    try {
+      const file = await processor.process(input.value);
+      // 変換中に次の入力が来ていたら、古い結果で上書きしない
+      if (token !== renderToken) return;
+      preview.innerHTML = String(file);
+      status.textContent = '';
+    } catch (error) {
+      if (token !== renderToken) return;
+      status.textContent = `変換に失敗しました: ${(error as Error).message}`;
+    }
+  }
+
+  // 入力のたびに変換すると重いので、打ち終わりを待ってから走らせる
+  let timer: ReturnType<typeof setTimeout>;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(render, 250);
+  });
+
+  exportButton.addEventListener('click', () => window.print());
+
+  render();
+</script>

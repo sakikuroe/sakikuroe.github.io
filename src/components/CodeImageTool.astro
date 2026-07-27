@@ -1,0 +1,532 @@
+---
+// コードを書いて、枠飾り付きの PNG として書き出すツールの UI。
+// content/tools/code-image.md から frontmatter の tool: code-image 経由で
+// 呼ばれる (src/pages/[...slug].astro を参照)。
+---
+
+<div class="tool-ui">
+  <div class="cm-toolbar">
+    <select id="ci-language" aria-label="言語">
+      <option value="javascript">JavaScript</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="cpp">C++</option>
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="php">PHP</option>
+      <option value="markdown">Markdown</option>
+      <option value="rust">Rust</option>
+    </select>
+    <select id="ci-theme" aria-label="配色">
+      <option value="github">GitHub</option>
+      <option value="base16">Base16 Light</option>
+    </select>
+    <label><input type="checkbox" id="ci-wrap" /> 折り返す</label>
+    <button id="ci-export" type="button">PNG として保存</button>
+    <span id="ci-status" role="status"></span>
+  </div>
+
+  <div id="ci-editor" class="editor-wrapper"></div>
+</div>
+
+<style>
+  .cm-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .cm-toolbar select {
+    width: auto;
+    margin-bottom: 0;
+    padding: 0.35rem 2rem 0.35rem 0.6rem;
+  }
+
+  .cm-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+
+  .cm-toolbar input[type='checkbox'] {
+    margin-bottom: 0;
+  }
+
+  .cm-toolbar button {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  #ci-status {
+    color: var(--pico-muted-color);
+    font-size: 0.85em;
+  }
+
+  /* 書き出す画像と同じ枠飾りを画面上でも見せる。四隅の角飾りと細い枠線は
+     どちらも background のグラデーションで描く。border プロパティと混ぜると
+     コンテナがサブピクセル位置にあるときに角飾りとわずかにズレるため、
+     同じ仕組みに統一して中心を揃える */
+  .editor-wrapper {
+    position: relative;
+    background-color: transparent;
+    /* 画面上では影を付けない (本文中のコードブロックと揃える)。
+       書き出す PNG の方は単体で見るものなので、Canvas 後処理で影を描く */
+    box-shadow: none;
+
+    --corner-size: 20px;
+    --corner-line: 3px;
+    --corner-color: #6f6f6f;
+    --border-width: 1px;
+    --border-color: #aaa;
+  }
+
+  .editor-wrapper::before,
+  .editor-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    /* 角飾りは wrapper の内側に 1px はみ出して描かれる。z-index を指定せず
+       DOM 順に任せると、後から差し込まれる CodeMirror 本体の背景がその
+       はみ出し部分を塗りつぶし、角飾りが欠けて見える */
+    z-index: 2;
+  }
+
+  .editor-wrapper::before {
+    background:
+      linear-gradient(var(--corner-color), var(--corner-color)) top 0 left 0 / var(--corner-size)
+        var(--corner-line) no-repeat,
+      linear-gradient(var(--corner-color), var(--corner-color)) top 0 right 0 / var(--corner-size)
+        var(--corner-line) no-repeat,
+      linear-gradient(var(--corner-color), var(--corner-color)) bottom 0 left 0 / var(--corner-size)
+        var(--corner-line) no-repeat,
+      linear-gradient(var(--corner-color), var(--corner-color)) bottom 0 right 0 / var(--corner-size)
+        var(--corner-line) no-repeat,
+      linear-gradient(var(--border-color), var(--border-color)) top 1px left 0 / 100%
+        var(--border-width) no-repeat,
+      linear-gradient(var(--border-color), var(--border-color)) bottom 1px left 0 / 100%
+        var(--border-width) no-repeat;
+  }
+
+  .editor-wrapper::after {
+    background:
+      linear-gradient(var(--corner-color), var(--corner-color)) top 0 left 0 / var(--corner-line)
+        var(--corner-size) no-repeat,
+      linear-gradient(var(--corner-color), var(--corner-color)) top 0 right 0 / var(--corner-line)
+        var(--corner-size) no-repeat,
+      linear-gradient(var(--corner-color), var(--corner-color)) bottom 0 left 0 / var(--corner-line)
+        var(--corner-size) no-repeat,
+      linear-gradient(var(--corner-color), var(--corner-color)) bottom 0 right 0 / var(--corner-line)
+        var(--corner-size) no-repeat,
+      linear-gradient(var(--border-color), var(--border-color)) top 0 left 1px / var(--border-width)
+        100% no-repeat,
+      linear-gradient(var(--border-color), var(--border-color)) top 0 right 1px / var(--border-width)
+        100% no-repeat;
+  }
+</style>
+
+<style is:global>
+  /* 書き出し用の複製は画面外に置く。html2canvas は z-index による重なりを
+     正しく再現できず、CodeMirror 本体の背景が角飾りの内側を覆ってしまうため、
+     書き出し時は CSS 側の枠線・角飾りを止めて Canvas 後処理で自前に描く */
+  .ci-export-clone {
+    position: fixed;
+    top: 0;
+    left: -100000px;
+    pointer-events: none;
+  }
+
+  .ci-export-clone .editor-wrapper::before,
+  .ci-export-clone .editor-wrapper::after {
+    display: none;
+  }
+
+  .ci-export-clone.exporting {
+    padding: 64px;
+    background:
+      linear-gradient(#f0f0f0 1px, transparent 1px),
+      linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+</style>
+
+<script>
+  import { EditorState, Compartment, Prec } from '@codemirror/state';
+  import { EditorView, keymap, highlightWhitespace } from '@codemirror/view';
+  import {
+    indentUnit,
+    syntaxHighlighting,
+    defaultHighlightStyle,
+    forceParsing,
+  } from '@codemirror/language';
+  import { search, searchKeymap } from '@codemirror/search';
+  import { basicSetup } from 'codemirror';
+  import { javascript } from '@codemirror/lang-javascript';
+  import { python } from '@codemirror/lang-python';
+  import { java } from '@codemirror/lang-java';
+  import { cpp } from '@codemirror/lang-cpp';
+  import { html } from '@codemirror/lang-html';
+  import { css } from '@codemirror/lang-css';
+  import { php } from '@codemirror/lang-php';
+  import { markdown } from '@codemirror/lang-markdown';
+  import { rust } from '@codemirror/lang-rust';
+  import { githubLight } from '@uiw/codemirror-theme-github';
+  import { createTheme } from '@uiw/codemirror-themes';
+  import { tags as t } from '@lezer/highlight';
+  import html2canvas from 'html2canvas';
+
+  const languages = { javascript, python, java, cpp, html, css, php, markdown, rust };
+
+  // CodeMirror5 の base16-light.css (Chris Kempson 作) の配色を CM6 用に
+  // 移植したもの。背景だけは元の #f5f5f5 ではなく白にしている
+  const base16Light = createTheme({
+    theme: 'light',
+    settings: {
+      background: '#ffffff',
+      foreground: '#202020',
+      caret: '#505050',
+      selection: '#e0e0e0',
+      selectionMatch: '#e0e0e0',
+      lineHighlight: '#dddcdc',
+      gutterBackground: '#ffffff',
+      gutterForeground: '#b0b0b0',
+    },
+    styles: [
+      { tag: [t.comment, t.lineComment, t.blockComment], color: '#8f5536' },
+      { tag: [t.atom, t.bool, t.number], color: '#aa759f' },
+      { tag: [t.propertyName, t.attributeName], color: '#90a959' },
+      { tag: [t.keyword, t.tagName], color: '#ac4142' },
+      { tag: [t.string, t.special(t.string)], color: '#f4bf75' },
+      { tag: [t.variableName], color: '#90a959' },
+      { tag: [t.typeName, t.className], color: '#6a9fb5' },
+      { tag: [t.definition(t.variableName), t.function(t.variableName)], color: '#d28445' },
+      { tag: [t.link, t.url], color: '#aa759f' },
+      { tag: [t.invalid], color: '#505050', backgroundColor: '#ac4142' },
+    ],
+  });
+
+  const themes = { github: githubLight, base16: base16Light };
+
+  const languageConf = new Compartment();
+  const wrapConf = new Compartment();
+  const themeConf = new Compartment();
+
+  // Tab キーで4スペース挿入 (basicSetup のキーマップより優先させる)
+  const tabKeymap = Prec.highest(
+    keymap.of([
+      {
+        key: 'Tab',
+        run(view) {
+          view.dispatch(view.state.replaceSelection('    '));
+          return true;
+        },
+      },
+    ]),
+  );
+
+  // サイトに同梱しているコード用フォントをそのまま使う
+  const fontTheme = Prec.highest(
+    EditorView.theme({
+      '&, .cm-content, .cm-gutters': {
+        fontFamily: 'var(--pico-font-family-monospace)',
+      },
+    }),
+  );
+
+  // 標準の cm-highlightSpace は行の高さいっぱいに背景が広がりドットが
+  // 大きくなりすぎるため、固定の小さいサイズに上書きする
+  const whitespaceDotTheme = EditorView.theme({
+    '.cm-highlightSpace': {
+      backgroundSize: '5px 5px',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+    },
+  });
+
+  const liveSizeTheme = EditorView.theme({
+    '&': { height: '32rem', width: '100%' },
+    '.cm-scroller': { overflow: 'auto' },
+    // CM6 はフォーカス時に既定でドット状の outline を付けるが、独自の
+    // 枠線・角飾りと重なって見た目が崩れるため無効化する
+    '&.cm-focused': { outline: 'none' },
+  });
+
+  const editor = new EditorView({
+    state: EditorState.create({
+      doc: 'fn main() {\n    println!("Hello, world!");\n}\n',
+      extensions: [
+        basicSetup,
+        search(),
+        keymap.of(searchKeymap),
+        tabKeymap,
+        indentUnit.of('    '),
+        EditorState.tabSize.of(4),
+        languageConf.of(javascript()),
+        wrapConf.of([]),
+        highlightWhitespace(),
+        themeConf.of(githubLight),
+        fontTheme,
+        whitespaceDotTheme,
+        liveSizeTheme,
+      ],
+    }),
+    parent: document.getElementById('ci-editor')!,
+  });
+
+  const languageSelect = document.getElementById('ci-language') as HTMLSelectElement;
+  const themeSelect = document.getElementById('ci-theme') as HTMLSelectElement;
+  const wrapCheckbox = document.getElementById('ci-wrap') as HTMLInputElement;
+  const exportButton = document.getElementById('ci-export') as HTMLButtonElement;
+  const status = document.getElementById('ci-status') as HTMLElement;
+
+  languageSelect.addEventListener('change', () => {
+    editor.dispatch({
+      effects: languageConf.reconfigure(languages[languageSelect.value as keyof typeof languages]()),
+    });
+  });
+
+  wrapCheckbox.addEventListener('change', () => {
+    editor.dispatch({
+      effects: wrapConf.reconfigure(wrapCheckbox.checked ? EditorView.lineWrapping : []),
+    });
+  });
+
+  themeSelect.addEventListener('change', () => {
+    editor.dispatch({
+      effects: themeConf.reconfigure(themes[themeSelect.value as keyof typeof themes]),
+    });
+  });
+
+  exportButton.addEventListener('click', async () => {
+    exportButton.disabled = true;
+    status.textContent = '書き出しています…';
+
+    // 表示中のエディターには触れず、画面外に専用の EditorView を作って写す
+    const host = document.createElement('div');
+    host.className = 'ci-export-clone exporting';
+    const wrapperEl = document.createElement('div');
+    wrapperEl.className = 'editor-wrapper';
+    host.appendChild(wrapperEl);
+    document.body.appendChild(host);
+
+    const langName = languageSelect.value as keyof typeof languages;
+    const themeName = themeSelect.value as keyof typeof themes;
+    const wrapChecked = wrapCheckbox.checked;
+
+    // html2canvas は auto 幅高さの要素の padding 領域に背景色を正しく塗れない
+    // ため、padding と背景は .cm-editor 自体に持たせる。Prec.highest で
+    // 囲まないと githubLight の不透明な背景色に負ける
+    const exportTheme = Prec.highest(
+      EditorView.theme({
+        '&': {
+          // .cm-editor は box-sizing: border-box なので、padding を足しても
+          // 中身の幅が 800px になるよう広げておく
+          width: 'calc(800px + 46px)',
+          padding: '18px 23px',
+          backgroundColor: 'rgba(255, 255, 255, 0.5)',
+        },
+      }),
+    );
+
+    const exportEditor = new EditorView({
+      state: EditorState.create({
+        doc: editor.state.doc,
+        extensions: [
+          EditorView.editable.of(false),
+          syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+          indentUnit.of('    '),
+          EditorState.tabSize.of(4),
+          languages[langName](),
+          wrapChecked ? EditorView.lineWrapping : [],
+          themes[themeName],
+          fontTheme,
+          exportTheme,
+          // 行番号ガター・空白ドットは PNG では不要なので含めない
+        ],
+      }),
+      parent: wrapperEl,
+    });
+
+    // CM6 は画面外にあると仮想化により表示範囲外の行を描画しない。印刷用の
+    // 仕組みを使って全行を強制的に描画させる
+    (exportEditor as unknown as { viewState: { printing: boolean } }).viewState.printing = true;
+    exportEditor.measure();
+
+    // ハイライトはアイドル時間に少しずつ計算されるため、行数が多いと下の方が
+    // 間に合わない。文書全体のパースを強制的に完了させる
+    forceParsing(exportEditor, exportEditor.state.doc.length, 5000);
+
+    const waitForLayout = () =>
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    try {
+      await document.fonts.ready;
+      await waitForLayout();
+
+      const scale = 5;
+      const canvas = await html2canvas(host, { backgroundColor: '#ffffff', scale });
+
+      // html2canvas は box-shadow を一切描かない(既知の制限)ため、影は
+      // 書き出し後の Canvas 後処理で自前に描く。オフセットとぼかしを段階的に
+      // 大きくしながら重ねるレイヤードシャドウ方式
+      const hostRect = host.getBoundingClientRect();
+      const wrapperRect = wrapperEl.getBoundingClientRect();
+      const rect = {
+        left: (wrapperRect.left - hostRect.left) * scale,
+        top: (wrapperRect.top - hostRect.top) * scale,
+        width: wrapperRect.width * scale,
+        height: wrapperRect.height * scale,
+      };
+
+      const shadowLayers = [
+        { dy: 1, blur: 1 },
+        { dy: 2, blur: 2 },
+        { dy: 4, blur: 4 },
+        { dy: 8, blur: 8 },
+        { dy: 16, blur: 16 },
+        { dy: 32, blur: 32 },
+      ];
+
+      // 影は矩形の外周にしか現れないので、計算と合成は「外接矩形から rect を
+      // くり抜いた額縁」= 上下左右4つの帯だけに限る。行数が多く縦に巨大な
+      // キャンバスでも、内部の広大な領域を毎回処理せずに済む
+      const shadowMargin = 200 * scale;
+      const frameOuter = {
+        left: Math.max(0, rect.left - shadowMargin),
+        top: Math.max(0, rect.top - shadowMargin),
+        right: Math.min(canvas.width, rect.left + rect.width + shadowMargin),
+        bottom: Math.min(canvas.height, rect.top + rect.height + shadowMargin),
+      };
+      const bands = [
+        {
+          x: frameOuter.left,
+          y: frameOuter.top,
+          w: frameOuter.right - frameOuter.left,
+          h: rect.top - frameOuter.top,
+        },
+        {
+          x: frameOuter.left,
+          y: rect.top + rect.height,
+          w: frameOuter.right - frameOuter.left,
+          h: frameOuter.bottom - (rect.top + rect.height),
+        },
+        { x: frameOuter.left, y: rect.top, w: rect.left - frameOuter.left, h: rect.height },
+        {
+          x: rect.left + rect.width,
+          y: rect.top,
+          w: frameOuter.right - (rect.left + rect.width),
+          h: rect.height,
+        },
+      ];
+
+      const shadowedCanvas = document.createElement('canvas');
+      shadowedCanvas.width = canvas.width;
+      shadowedCanvas.height = canvas.height;
+      const sctx = shadowedCanvas.getContext('2d')!;
+      sctx.drawImage(canvas, 0, 0);
+
+      // 不透明な背景の上に半透明の影色を multiply 合成すると
+      // out = Cb * (1 - As + As*Cs) になる。globalCompositeOperation は
+      // 環境によって極端に遅いので、getImageData/putImageData で自前計算する
+      const canvasCtx = canvas.getContext('2d')!;
+      for (const b of bands) {
+        if (b.w <= 0 || b.h <= 0) continue;
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = b.w;
+        shadowCanvas.height = b.h;
+        const sc = shadowCanvas.getContext('2d')!;
+        sc.translate(-b.x, -b.y);
+        sc.fillStyle = '#000000';
+        for (const layer of shadowLayers) {
+          sc.shadowColor = 'hsla(225, 28%, 18%, 0.09)';
+          sc.shadowBlur = layer.blur * scale;
+          sc.shadowOffsetX = 0;
+          sc.shadowOffsetY = layer.dy * scale;
+          sc.fillRect(rect.left, rect.top, rect.width, rect.height);
+        }
+
+        const content = canvasCtx.getImageData(b.x, b.y, b.w, b.h);
+        const shadow = sc.getImageData(0, 0, b.w, b.h);
+        const cd = content.data;
+        const sd = shadow.data;
+        for (let i = 0; i < cd.length; i += 4) {
+          const as = sd[i + 3] / 255;
+          if (as === 0) continue;
+          cd[i] = cd[i] * (1 - as + as * (sd[i] / 255));
+          cd[i + 1] = cd[i + 1] * (1 - as + as * (sd[i + 1] / 255));
+          cd[i + 2] = cd[i + 2] * (1 - as + as * (sd[i + 2] / 255));
+        }
+        sctx.putImageData(content, b.x, b.y);
+      }
+
+      // 枠線と角飾りも html2canvas には描かせず(z-index の重なり順を再現
+      // できないため)ここで自前に描く。値は CSS 側の --corner-size /
+      // --corner-line / --border-width / inset(-1px) と揃えてある
+      const cornerSize = 20 * scale;
+      const cornerLine = 3 * scale;
+      const borderWidth = 1 * scale;
+      const outset = 1 * scale;
+      // CSS 側の `top 1px` / `left 1px` に対応する枠線のずらし量。
+      // 角飾りの太さと枠線の太さの差の半分で、これにより枠線が角飾りの
+      // 中心に重なる。ここを合わせないと枠線だけ 1px ずれて見える
+      const borderInset = (cornerLine - borderWidth) / 2;
+
+      // CSS の疑似要素と同じ箱を再現する (inset: -outset の分だけ外に広い)
+      const boxLeft = rect.left - outset;
+      const boxTop = rect.top - outset;
+      const boxWidth = rect.width + outset * 2;
+      const boxHeight = rect.height + outset * 2;
+
+      // 枠線は箱の内側 borderInset の位置に、箱の幅・高さいっぱいで引く
+      sctx.fillStyle = '#aaa';
+      sctx.fillRect(boxLeft, boxTop + borderInset, boxWidth, borderWidth);
+      sctx.fillRect(boxLeft, boxTop + boxHeight - borderInset - borderWidth, boxWidth, borderWidth);
+      sctx.fillRect(boxLeft + borderInset, boxTop, borderWidth, boxHeight);
+      sctx.fillRect(boxLeft + boxWidth - borderInset - borderWidth, boxTop, borderWidth, boxHeight);
+
+      // 角飾りは箱の四隅ちょうどに置く
+      const right = boxLeft + boxWidth;
+      const bottom = boxTop + boxHeight;
+      sctx.fillStyle = '#6f6f6f';
+      sctx.fillRect(boxLeft, boxTop, cornerSize, cornerLine);
+      sctx.fillRect(boxLeft, boxTop, cornerLine, cornerSize);
+      sctx.fillRect(right - cornerSize, boxTop, cornerSize, cornerLine);
+      sctx.fillRect(right - cornerLine, boxTop, cornerLine, cornerSize);
+      sctx.fillRect(boxLeft, bottom - cornerLine, cornerSize, cornerLine);
+      sctx.fillRect(boxLeft, bottom - cornerSize, cornerLine, cornerSize);
+      sctx.fillRect(right - cornerSize, bottom - cornerLine, cornerSize, cornerLine);
+      sctx.fillRect(right - cornerLine, bottom - cornerSize, cornerLine, cornerSize);
+
+      // 文字のアンチエイリアスを少しだけ強める(細い方眼線は潰れない程度)
+      const finalCanvas = document.createElement('canvas');
+      finalCanvas.width = canvas.width;
+      finalCanvas.height = canvas.height;
+      const ctx = finalCanvas.getContext('2d')!;
+      ctx.filter = 'blur(1.2px)';
+      ctx.drawImage(shadowedCanvas, 0, 0);
+
+      // toDataURL は同期処理でメインスレッドを長く止めるため toBlob を使う
+      const blob: Blob = await new Promise((resolve) =>
+        finalCanvas.toBlob((b) => resolve(b!), 'image/png'),
+      );
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = 'code.png';
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = `書き出しに失敗しました: ${(error as Error).message}`;
+    } finally {
+      exportEditor.destroy();
+      host.remove();
+      exportButton.disabled = false;
+    }
+  });
+</script>
