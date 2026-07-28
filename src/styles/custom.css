@@ -397,6 +397,17 @@ article table caption {
   color: var(--pico-muted-color);
 }
 
+/* ---- 数式 (KaTeX) ----
+   `$\text{正定値}$` のように数式内に日本語を書くと、KaTeX はその部分だけを
+   cjk_fallback クラスの span に切り出す。katex.min.css はこのクラスに何も
+   指定しておらず、数式のフォントスタック (KaTeX_Main, "Times New Roman",
+   serif) をそのまま継承するため、日本語グリフを持たない KaTeX_Main を
+   飛ばして OS の明朝体に落ちる。本文と書体を揃えるため CJK フォントを
+   指定する。この span には日本語しか入らないので KaTeX_Main は不要 */
+.katex .cjk_fallback {
+  font-family: 'Rounded Noto Sans CJK JP', sans-serif;
+}
+
 /* 水平線 = 場面転換。前後を大きく空ける */
 article hr {
   margin-block: 3rem;
