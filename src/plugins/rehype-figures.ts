@@ -71,11 +71,22 @@ export default function rehypeFigures() {
       const match = toText(found.node).trim().match(/^Table:\s*(.+)$/i);
       if (!match) return;
 
+      // 判定にはテキスト化した結果を使うが、caption の中身は元のノードを
+      // そのまま移す。match[1] の文字列で作り直すと、キャプション中の数式や
+      // 強調・インラインコードがただの文字列に潰れてしまう
+      // (`Table: $A$ の固有値` など)
+      const captionChildren = found.node.children.filter((c) => !isBlankText(c));
+      const first = captionChildren[0];
+      if (first?.type === 'text') {
+        first.value = first.value.replace(/^\s*Table:\s*/i, '');
+        if (first.value === '') captionChildren.shift();
+      }
+
       node.children.unshift({
         type: 'element',
         tagName: 'caption',
         properties: {},
-        children: [{ type: 'text', value: match[1] }],
+        children: captionChildren,
       });
       parent.children.splice(found.index, 1);
     });

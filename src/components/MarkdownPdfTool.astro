@@ -158,6 +158,8 @@ $$
     .use(remarkGfm)
     .use(remarkMath)
     .use(remarkRehype)
+    // rehypeFigures は rehypeKatex より前に置く (理由は astro.config.mjs 参照)
+    .use(rehypeFigures)
     .use(rehypeKatex)
     .use(rehypeShikiFromHighlighter, highlighter, {
       themes: { light: 'github-light', dark: 'github-dark' },
@@ -172,7 +174,6 @@ $$
         },
       ],
     })
-    .use(rehypeFigures)
     .use(rehypeStringify)
     .freeze();
 

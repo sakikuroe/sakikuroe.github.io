@@ -17,7 +17,10 @@ export default defineConfig({
       },
     },
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeFigures],
+    // rehypeFigures は rehypeKatex より前に置く。後ろにすると、キャプション
+    // 判定に使う toText() が KaTeX の3通りの出力(MathML・LaTeX 注釈・表示用
+    // HTML)をすべて拾い、同じ文字を3回返してしまう
+    rehypePlugins: [rehypeFigures, rehypeKatex],
   },
   vite: {
     server: {
