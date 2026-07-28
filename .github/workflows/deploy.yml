@@ -29,15 +29,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3'
-      - run: pip install --no-cache-dir fonttools brotli
-      - run: |
+      # フォントの生成は 500 個以上のサブセットを作るため数分〜十数分かかる。
+      # 配布元の URL と生成スクリプトが変わらなければ結果は同じなので、
+      # それらをキーにしてキャッシュする
+      - id: fontcache
+        uses: actions/cache@v4
+        with:
+          path: src/assets/fonts
+          key: >-
+            fonts-v0.1.0-${{ hashFiles('scripts/subset-fonts.sh',
+            'scripts/unicode-ranges.txt') }}
+      - if: steps.fontcache.outputs.cache-hit != 'true'
+        run: pip install --no-cache-dir fonttools brotli
+      - if: steps.fontcache.outputs.cache-hit != 'true'
+        run: |
           curl -fsSL -o /tmp/fonts.zip \
             https://github.com/sakikuroe/rounded-noto-sans-cjk/releases/download/v0.1.0/rounded-noto-sans-cjk-v0.1.0.zip
           mkdir -p /tmp/fonts
           unzip -q /tmp/fonts.zip -d /tmp/fonts
-      # 第3引数以降は「収録する文字を集めるために走査するディレクトリ」。
-      # Containerfile の release ステージと同じものを渡すこと
-      - run: ./scripts/subset-fonts.sh /tmp/fonts src/assets/fonts content src
+      # 全文字を unicode-range で分割配信するので、収録する文字を集めるための
+      # 走査対象は渡さない (引数は OTF の場所と出力先だけ)
+      - if: steps.fontcache.outputs.cache-hit != 'true'
+        run: ./scripts/subset-fonts.sh /tmp/fonts src/assets/fonts
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

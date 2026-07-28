@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .astro/
+
+# Web フォントは scripts/subset-fonts.sh の生成物。全文字を unicode-range で
+# 分割するため合計数十 MB になり、リポジトリに置くには大きすぎる。
+# ./build.sh が無ければ自動生成する (./build.sh fonts で明示的に作り直せる)
+src/assets/fonts/

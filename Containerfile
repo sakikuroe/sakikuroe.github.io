@@ -23,12 +23,11 @@ ARG FONT_URL=https://github.com/sakikuroe/rounded-noto-sans-cjk/releases/downloa
 RUN curl -fsSL -o /tmp/fonts.zip "$FONT_URL" \
   && mkdir -p /tmp/fonts \
   && unzip -q /tmp/fonts.zip -d /tmp/fonts
-COPY scripts/subset-fonts.sh /usr/local/bin/subset-fonts
-# サイトで実際に使われている文字だけを収録するため、本文とテンプレートを
-# 走査対象として渡す
-COPY content/ /scan/content/
-COPY src/ /scan/src/
-RUN PATH=/opt/venv/bin:$PATH subset-fonts /tmp/fonts /fonts-out /scan
+# unicode-ranges.txt はスクリプトが自分と同じディレクトリから読むので一緒に置く
+COPY scripts/subset-fonts.sh scripts/unicode-ranges.txt /opt/fontscripts/
+# 全文字を unicode-range で分割して配信するので、走査対象を渡す必要はない。
+# 本文の変更でこのレイヤーが無効化されないため、キャッシュも効きやすい
+RUN PATH=/opt/venv/bin:$PATH bash /opt/fontscripts/subset-fonts.sh /tmp/fonts /fonts-out
 
 # ---- release ----
 FROM deps AS release

@@ -5,36 +5,16 @@
 
 /* ---- Webフォント ----
    Rounded Noto Sans/Code CJK JP (https://github.com/sakikuroe/rounded-noto-sans-cjk)
-   JIS X 0208 相当にサブセットした woff2 を自前配信する。
-   相対 URL は Vite が解決し、base 設定時も正しいパスになる */
-@font-face {
-  font-family: 'Rounded Noto Sans CJK JP';
-  src: url('../assets/fonts/RoundedNotoSansCJKJP-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rounded Noto Sans CJK JP';
-  src: url('../assets/fonts/RoundedNotoSansCJKJP-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rounded Noto Code CJK JP';
-  src: url('../assets/fonts/RoundedNotoCodeCJKJP-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rounded Noto Code CJK JP';
-  src: url('../assets/fonts/RoundedNotoCodeCJKJP-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+   フォントが収録する全文字を unicode-range で分割した woff2 を自前配信する。
+   @font-face の定義は scripts/subset-fonts.sh が生成する fonts.css にあり、
+   ここから読み込む。ページに出てくる文字を含むファイルだけがダウンロード
+   されるため、全字を配信しても転送量は小さい。
+   相対 URL は Vite が解決し、base 設定時も正しいパスになる。
+
+   fonts.css と woff2 は生成物なので git には入っていない (数十 MB になる)。
+   ./build.sh が無ければ自動で生成する。手で作るなら
+   ./build.sh fonts を実行すること */
+@import '../assets/fonts/fonts.css';
 
 /* ---- 基本トーン ---- */
 :root {

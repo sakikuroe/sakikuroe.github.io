@@ -10,9 +10,14 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 // 解析し終わるまでフォントの存在に気づけず、取得開始が大きく出遅れる。
 // その間は font-display: swap により代替フォントで描画され、あとから
 // 差し替わる(ちらつく)。?url でハッシュ付きの最終 URL を受け取る。
-// コード用フォントはコードブロックのあるページでしか要らないので入れない
-import fontSansRegular from '../assets/fonts/RoundedNotoSansCJKJP-Regular.woff2?url';
-import fontSansBold from '../assets/fonts/RoundedNotoSansCJKJP-Bold.woff2?url';
+// コード用フォントはコードブロックのあるページでしか要らないので入れない。
+//
+// フォントは unicode-range で多数のファイルに分割されているが、preload する
+// のは .base だけにする。これは ASCII・かな・約物を収めたチャンクで、
+// どのページでも必ず使われるため確実に無駄がない。漢字のチャンクはページごとに
+// 異なり、どれが要るかはブラウザが CSS の unicode-range を見て判断する
+import fontSansRegular from '../assets/fonts/RoundedNotoSansCJKJP-Regular.base.woff2?url';
+import fontSansBold from '../assets/fonts/RoundedNotoSansCJKJP-Bold.base.woff2?url';
 
 interface Props {
   title?: string;
