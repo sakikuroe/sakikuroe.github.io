@@ -398,7 +398,24 @@ article table caption {
 }
 
 /* ---- 数式 (KaTeX) ----
-   `$\text{正定値}$` のように数式内に日本語を書くと、KaTeX はその部分だけを
+   KaTeX は既定で数式を周囲の本文の 1.21 倍の大きさで描く。上下の添字を
+   読みやすくするための仕様だが (https://katex.org/docs/font.html)、本物の
+   LaTeX にはこの拡大はなく、本文と数式は同じ大きさで組まれる。和文の中では
+   1.21 倍の欧文数式だけが大きく重く見えて浮くため、本文にほぼ揃う 1.05em
+   まで落とす。1.0em ではなく 1.05em なのは、KaTeX_Main の x-height が和文の
+   字面より小さく、同値だと数式が small に見えてしまうため。
+
+   加えて、和文と数式が直接隣り合うと窮屈に見えるので、和欧間の四分アキに
+   準じて左右にわずかな余白を入れる。ブロック数式 (.katex-display の子) は
+   前後が既に空いているので対象から外す */
+.katex {
+  font-size: 1.05em;
+}
+:not(.katex-display) > .katex {
+  margin-inline: 0.125em;
+}
+
+/* `$\text{正定値}$` のように数式内に日本語を書くと、KaTeX はその部分だけを
    cjk_fallback クラスの span に切り出す。katex.min.css はこのクラスに何も
    指定しておらず、数式のフォントスタック (KaTeX_Main, "Times New Roman",
    serif) をそのまま継承するため、日本語グリフを持たない KaTeX_Main を
