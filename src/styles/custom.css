@@ -254,10 +254,12 @@ h4 {
    見るものなので影を付けるが、本文に並ぶコードブロックでは邪魔になる。
 
    横スクロールは pre ではなく内側の code に持たせる。Pico の既定では pre が
-   overflow: auto なのだが、そのままだと inset の負値ではみ出した角飾りが
-   「スクロールできる領域」と見なされ、コードが短くてもスクロールバーが
-   出てしまう。ツール側も同じ理由で、枠を描く要素は overflow: visible にし、
-   スクロールは内側の要素に任せている */
+   overflow: auto で、さらに Astro の Shiki が <pre> にインラインで
+   overflow-x: auto を直接付与するため、そのままでは inset の負値ではみ出した
+   角飾りが「スクロールできる領域」と見なされ、コードが短くても縦横の
+   スクロールバーが出てしまう(CSS 仕様上 overflow-x: auto は overflow-y も
+   auto に引き上げる)。ツール側も同じ理由で、枠を描く要素は !important 付きで
+   overflow: visible にし、スクロールは内側の要素に任せている */
 pre {
   --pre-corner-size: 20px;
   --pre-corner-line: 3px;
@@ -269,7 +271,7 @@ pre {
   border-radius: 0;
   background-color: transparent !important;
   box-shadow: none;
-  overflow: visible;
+  overflow: visible !important;
   margin-top: 1em;
   margin-bottom: 1.5em;
 }
