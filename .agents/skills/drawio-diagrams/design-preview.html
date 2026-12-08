@@ -1,0 +1,1961 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>図版デザインプレビュー：最新（基準）</title>
+    <link rel="stylesheet" href="../../../src/assets/fonts/fonts.css" />
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #1a222c;
+        --ink-sub: #4e5b69;
+        --ink-muted: #64707d;
+        --line-faint: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 20px 88px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          'Rounded Noto Sans CJK JP', 'Tsubura Sans R30', 'Hiragino Maru Gothic ProN',
+          'Noto Sans CJK JP', system-ui, sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .article {
+        max-width: 42rem;
+        margin: 0 auto;
+      }
+
+      header {
+        padding-bottom: 18px;
+        margin-bottom: 44px;
+        border-bottom: 1px solid var(--line-faint);
+      }
+
+      header h1 {
+        font-size: 1.25rem;
+        margin: 0 0 8px;
+        letter-spacing: 0.02em;
+      }
+
+      header p {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--ink-sub);
+      }
+
+      section {
+        margin-bottom: 56px;
+        padding-bottom: 44px;
+        border-bottom: 1px solid var(--line-faint);
+      }
+
+      section:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .sec-head {
+        margin-bottom: 24px;
+      }
+
+      .sec-head h2 {
+        font-size: 0.98rem;
+        margin: 0 0 5px;
+        letter-spacing: 0.02em;
+      }
+
+      .sec-head p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--ink-sub);
+      }
+
+      .diagram {
+        position: relative;
+        width: 632px;
+        margin: 0 auto;
+      }
+
+      svg.canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      /* =====================================================================
+         最新（基準）：全領域フラット淡面 ＋ 通常／主役は枠なし硬質影 ＋ 異常系のみ朱破線
+         ===================================================================== */
+      .base {
+        --b-ink: #1c1b19;
+        --b-ink-sub: #4f5257;
+        --b-ink-muted: #676a70;
+        --b-ai: #1d618f;
+        --b-shu: #b23d2b;
+      }
+
+      .base .plane-ext-tint {
+        position: absolute;
+        border-radius: 2px;
+        background: #f6f7f9;
+        border: none;
+      }
+
+      .base .plane-cap {
+        position: absolute;
+        top: 10px;
+        left: 14px;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.05em;
+        color: var(--b-ink-muted);
+      }
+
+      .base .plane-cap.ai {
+        color: var(--b-ai);
+        font-weight: 700;
+      }
+
+      .base .outer-cap {
+        position: absolute;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.05em;
+        color: var(--b-ink-muted);
+        line-height: 1.2;
+      }
+
+      .base .shell-boundary {
+        position: absolute;
+        border-radius: 2px;
+        background: #e3f1fb;
+        border: none;
+      }
+
+      .base .inner-sanctuary {
+        position: absolute;
+        border-radius: 2px;
+        background: #fbfbff;
+        border: none;
+      }
+
+      .base .node {
+        position: absolute;
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--b-ink);
+        letter-spacing: 0.02em;
+      }
+
+      .base .node-std {
+        background: #ffffff;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .base .node-core {
+        background: #e8eef5;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .base .node-err-hatch {
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 5px,
+            rgba(178, 61, 43, 0.22) 5px,
+            rgba(178, 61, 43, 0.22) 6.5px
+          ),
+          #ffffff;
+        border: none;
+        color: var(--b-ink);
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .base .err-ko {
+        background: rgba(255, 255, 255, 0.92);
+        padding: 1px 6px;
+        border-radius: 2px;
+      }
+
+      .base .node-outlined {
+        background: #ffffff;
+        border: 1px solid rgba(28, 32, 38, 0.24);
+        color: var(--b-ink);
+        font-size: 12.5px;
+        font-weight: 400;
+      }
+
+      .base .node-hero {
+        background: #2374ab;
+        border: none;
+        color: #ffffff;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+
+      .base .anno {
+        position: absolute;
+        font-size: 11px;
+        color: var(--b-ink-muted);
+        line-height: 1.3;
+        letter-spacing: 0.03em;
+      }
+
+      .base .anno.ink {
+        color: var(--b-ink-sub);
+        font-weight: 700;
+      }
+
+      .base .anno.shu {
+        color: var(--b-shu);
+        font-weight: 700;
+      }
+
+      /* 基本 4 パターン一覧（2x2 スペシメン） */
+      .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        width: 632px;
+        margin: 0 auto;
+      }
+
+      .spec-card {
+        border: 1px solid var(--line-faint);
+        border-radius: 3px;
+        background: #ffffff;
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .spec-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1c1b19;
+        letter-spacing: 0.02em;
+      }
+
+      .spec-desc {
+        font-size: 11px;
+        color: #676a70;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .spec-canvas {
+        position: relative;
+        height: 82px;
+        border-radius: 2px;
+        background: #ffffff;
+      }
+
+      /* 実験 1：並行処理と並列処理 */
+      .base .lane-label {
+        position: absolute;
+        font-size: 11px;
+        color: var(--b-ink-muted);
+        letter-spacing: 0.03em;
+        line-height: 34px;
+      }
+
+      .base .task-a {
+        background: #2374ab;
+        border: none;
+        color: #ffffff;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .base .task-b {
+        background: #ffffff;
+        border: none;
+        color: var(--b-ink);
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        font-size: 12.5px;
+        font-weight: 400;
+      }
+
+      /* 実験 2：実務レベル・ガントチャート（独自設計・基本 5 パターン総動員） */
+      .diagram-wide {
+        position: relative;
+        width: 1028px;
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .g2-head-title {
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--b-ink);
+        letter-spacing: 0.02em;
+      }
+
+      .g2-kpi-strip {
+        position: absolute;
+        left: 0;
+        top: 26px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 11px;
+        color: var(--b-ink-sub);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .g2-kpi-strip b {
+        color: var(--b-ink);
+        font-weight: 700;
+      }
+
+      .g2-kpi-strip .kpi-alert {
+        color: var(--b-shu);
+        font-weight: 700;
+      }
+
+      .g2-kpi-sep {
+        color: rgba(28, 32, 38, 0.22);
+      }
+
+      .g2-legend {
+        position: absolute;
+        right: 0;
+        top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-size: 10.5px;
+        color: var(--b-ink-muted);
+      }
+
+      .g2-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .g2-swatch {
+        display: inline-block;
+        width: 14px;
+        height: 9px;
+        border-radius: 1.5px;
+      }
+
+      .g2-month {
+        position: absolute;
+        top: 56px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--b-ink);
+        padding-left: 6px;
+        border-left: 1px solid rgba(28, 32, 38, 0.16);
+        line-height: 1.3;
+      }
+
+      .g2-col-h {
+        position: absolute;
+        top: 78px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--b-ink-sub);
+        letter-spacing: 0.02em;
+      }
+
+      .g2-week-h {
+        position: absolute;
+        top: 78px;
+        width: 70px;
+        text-align: center;
+        font-size: 10.5px;
+        color: var(--b-ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .g2-tag-today {
+        position: absolute;
+        top: 96px;
+        width: 74px;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--b-ai);
+        letter-spacing: 0.02em;
+      }
+
+      .g2-tag-freeze {
+        position: absolute;
+        top: 96px;
+        width: 70px;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--b-ai);
+        letter-spacing: 0.02em;
+      }
+
+      /* 1. 影なしフラット：フェーズ見出し行＆交互の週帯 */
+      .g2-week-alt {
+        position: absolute;
+        top: 114px;
+        width: 70px;
+        height: 560px;
+        background: #fafbfc;
+        pointer-events: none;
+      }
+
+      .g2-phase-row {
+        position: absolute;
+        left: 0;
+        width: 1028px;
+        height: 28px;
+        background: #f3f5f8;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--b-ink);
+        letter-spacing: 0.02em;
+      }
+
+      /* フェーズ・サマリーバー（1. 影なしフラット：端の突起を廃したクリーンな細バー） */
+      .g2-summary {
+        position: absolute;
+        height: 6px;
+        background: #d5dde7;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .g2-summary-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: #6c7f93;
+      }
+
+      .g2-summary-slip {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        background: rgba(178, 61, 43, 0.42);
+      }
+
+      .g2-row {
+        position: absolute;
+        left: 0;
+        width: 312px;
+        height: 28px;
+        font-size: 11.5px;
+        color: var(--b-ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .g2-row span {
+        position: absolute;
+        top: 0;
+        line-height: 28px;
+        white-space: nowrap;
+      }
+
+      .g2-row.gate {
+        font-weight: 700;
+      }
+
+      .g2-row.alert {
+        color: var(--b-shu);
+        font-weight: 700;
+      }
+
+      .g2-c-wbs { left: 10px; width: 28px; font-size: 10.5px; color: var(--b-ink-muted); font-weight: 400; }
+      .g2-row.gate .g2-c-wbs { color: var(--b-ink); font-weight: 700; }
+      .g2-row.alert .g2-c-wbs { color: var(--b-shu); font-weight: 700; }
+      .g2-c-name { left: 38px; width: 184px; }
+      .g2-c-owner { left: 224px; width: 36px; text-align: center; color: var(--b-ink-sub); font-weight: 400; font-size: 11px; }
+      .g2-row.alert .g2-c-owner { color: var(--b-shu); }
+      .g2-c-prog { left: 262px; width: 42px; text-align: right; font-weight: 700; font-size: 11px; }
+
+      /* 2. 影ありフラット：着手中・完了済みの実体バー */
+      .g2-bar-done {
+        position: absolute;
+        height: 14px;
+        border-radius: 2px;
+        background: #4e6073;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+      }
+
+      .g2-bar-active {
+        position: absolute;
+        height: 14px;
+        border-radius: 2px;
+        background: #e8eef5;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        overflow: hidden;
+      }
+
+      .g2-bar-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: #2374ab;
+      }
+
+      /* 5. 実線枠：未着手の計画バー */
+      .g2-bar-plan {
+        position: absolute;
+        height: 14px;
+        border-radius: 2px;
+        background: #ffffff;
+        border: 1px solid rgba(28, 32, 38, 0.26);
+      }
+
+      /* 3. 斜線ハッチ塗り：遅延見込み（基準日超過スリップ） */
+      .g2-bar-delay-done {
+        position: absolute;
+        height: 14px;
+        border-radius: 2px 0 0 2px;
+        background: #b23d2b;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+      }
+
+      .g2-bar-delay-slip {
+        position: absolute;
+        height: 14px;
+        border-radius: 0 2px 2px 0;
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 4px,
+            rgba(178, 61, 43, 0.28) 4px,
+            rgba(178, 61, 43, 0.28) 5.5px
+          ),
+          #ffffff;
+        border: none;
+      }
+
+      .g2-diamond {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        transform: rotate(45deg);
+        border-radius: 1px;
+      }
+
+      .g2-diamond.done { background: #1c1b19; }
+      .g2-diamond.plan { background: #2374ab; }
+
+      .g2-ms-date {
+        position: absolute;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--b-ink-sub);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .g2-alert-note {
+        position: absolute;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--b-shu);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      /* 4. 半透明面：コード凍結帯 */
+      .g2-freeze-band {
+        position: absolute;
+        background: rgba(35, 116, 171, 0.10);
+        pointer-events: none;
+      }
+
+      /* 実験 3：テストダブルの分類と役割 */
+      .base .td-card {
+        position: absolute;
+        width: 158px;
+        height: 46px;
+        border-radius: 2px;
+        background: #ffffff;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+      }
+
+      .base .td-card-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--b-ink);
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+
+      .base .td-card-sub {
+        font-size: 10px;
+        font-weight: 400;
+        color: var(--b-ink-muted);
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+
+      .base .anno.ai {
+        color: var(--b-ai);
+        font-weight: 700;
+      }
+
+      /* 実験 3：記事レイアウト（文章 → 図 → 文章 → 図） */
+      .demo-article h3 {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 34px 0 10px;
+        letter-spacing: 0.02em;
+      }
+
+      .demo-article h4 {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 28px 0 8px;
+        letter-spacing: 0.02em;
+      }
+
+      .demo-article p.body {
+        font-size: 0.88rem;
+        line-height: 1.85;
+        color: var(--ink);
+        margin: 0 0 18px;
+      }
+
+      .demo-article figure {
+        margin: 22px 0 28px;
+      }
+
+      .demo-article figcaption {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 0.74rem;
+        color: var(--ink-muted);
+      }
+
+      .base .td-box {
+        position: absolute;
+        border-radius: 2px;
+        background: #ffffff;
+        border: none;
+        box-shadow: 2px 2px 0 rgba(28, 32, 38, 0.10);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+
+      .base .td-pill {
+        background: #f6f7f9;
+        border-radius: 2px;
+        padding: 3px 10px;
+        font-size: 10.5px;
+        color: var(--b-ink-sub);
+        letter-spacing: 0.02em;
+      }
+
+      .base .td-slot {
+        background: #ffffff;
+        border: 1px solid rgba(28, 32, 38, 0.24);
+        border-radius: 2px;
+        padding: 4px 10px;
+        font-size: 10.5px;
+        color: var(--b-ink);
+        letter-spacing: 0.02em;
+      }
+
+      .base .td-mini-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .base .td-mini-table th,
+      .base .td-mini-table td {
+        border: 1px solid rgba(28, 32, 38, 0.22);
+        padding: 3px 8px;
+        text-align: center;
+        font-weight: 400;
+        color: var(--b-ink);
+      }
+
+      .base .td-mini-table th {
+        background: #f6f7f9;
+        color: var(--b-ink-sub);
+        font-weight: 700;
+      }
+
+      .base .td-mini-table td {
+        background: #ffffff;
+      }
+
+      .base .td-mini-table.left td,
+      .base .td-mini-table.left th {
+        text-align: left;
+      }
+
+      /* 配色テンプレート（標準 1 案：段階スケール＋拡張色相） */
+      .pal-block {
+        width: 632px;
+        margin: 0 auto 18px;
+      }
+
+      .pal-block:last-child {
+        margin-bottom: 0;
+      }
+
+      .pal-label-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 7px;
+      }
+
+      .pal-heading {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #1c1b19;
+        letter-spacing: 0.02em;
+      }
+
+      .pal-hint {
+        font-size: 10.5px;
+        color: #676a70;
+      }
+
+      .pal-ramp8 {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+
+      .pal-step {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pal-swatch {
+        height: 34px;
+        border-radius: 2px;
+        display: flex;
+        align-items: flex-end;
+        padding: 3px 5px;
+        font-size: 9.5px;
+        font-weight: 700;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .pal-hex {
+        font-size: 9.5px;
+        color: #676a70;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        margin-top: 4px;
+        text-align: center;
+      }
+
+      .pal-ext-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .pal-ext-card {
+        border: 1px solid var(--line-faint);
+        border-radius: 3px;
+        background: #ffffff;
+        padding: 9px 9px 8px;
+      }
+
+      .pal-ext-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: #1c1b19;
+        margin-bottom: 7px;
+      }
+
+      .pal-ext-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+
+      .pal-ext-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .pal-ext-dot {
+        width: 24px;
+        height: 15px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .pal-ext-meta {
+        font-size: 9.5px;
+        color: #676a70;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        line-height: 1.2;
+      }
+
+      .pal-ext-meta b {
+        font-family: inherit;
+        font-weight: 700;
+        color: #4f5257;
+        margin-right: 3px;
+      }
+
+      .pal-preview-chips {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-top: 8px;
+      }
+
+      .pal-mini-chip {
+        height: 18px;
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pal-foot {
+        width: 632px;
+        margin: 14px auto 0;
+        font-size: 11px;
+        color: #676a70;
+        line-height: 1.65;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="article">
+      <header>
+        <h1>図版デザインプレビュー：最新（基準）</h1>
+        <p>
+          記事本文と同じ幅（42rem）・丸ゴシック書体の上で、現在の基準デザインを確認するためのプレビューです。
+        </p>
+      </header>
+
+      <!-- ==================================================================
+           最新（基準）：影なしフラット（領域）＋ 影ありフラット（ノード）＋ 枠なし斜線ハッチ（異常系）
+           ================================================================== -->
+      <section>
+        <div class="sec-head">
+          <h2>最新（基準）</h2>
+          <p>領域は影なしフラット、通常／主役ノードは枠なし＋一律の硬質影あり、異常系（エラー）は枠なし斜線ハッチ塗り（影なし）へ統一した基準デザイン。</p>
+        </div>
+
+        <div class="diagram base" style="height: 244px">
+          <span class="outer-cap" style="left: 4px; top: 4px; z-index: 3">外部</span>
+          <span class="outer-cap" style="left: 204px; top: 4px; z-index: 3">システム</span>
+
+          <div class="plane-ext-tint" style="left: 4px; top: 24px; width: 140px; height: 208px; z-index: 1"></div>
+
+          <div class="shell-boundary" style="left: 204px; top: 24px; width: 424px; height: 208px; z-index: 1">
+            <span class="plane-cap ai">境界</span>
+          </div>
+
+          <div class="inner-sanctuary" style="left: 416px; top: 54px; width: 196px; height: 162px; z-index: 2">
+            <span class="plane-cap">内部</span>
+          </div>
+
+          <svg class="canvas" viewBox="0 0 632 244" style="z-index: 6">
+            <defs>
+              <marker id="base-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+              <marker id="base-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#1c1b19" stroke-opacity="0.62" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+              <marker id="base-shu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#b23d2b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+
+            <!-- 生の入力 → 検証と型変換（上側 S カーブ・中心軸 x=174） -->
+            <path d="M 138 98 L 164 98 Q 174 98 174 108 L 174 116 Q 174 126 184 126 L 212 126" fill="none" stroke="#1c1b19" stroke-opacity="0.45" stroke-width="1.25" marker-end="url(#base-in)" />
+            <circle cx="138" cy="98" r="2.6" fill="#ffffff" stroke="#8e8c89" stroke-width="1.25" />
+
+            <!-- 検証と型変換 → エラー（下側 S カーブ・完全鏡面対称） -->
+            <path d="M 212 150 L 184 150 Q 174 150 174 160 L 174 168 Q 174 178 164 178 L 138 178" fill="none" stroke="#b23d2b" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#base-shu)" />
+            <circle cx="212" cy="150" r="2.6" fill="#ffffff" stroke="#b23d2b" stroke-width="1.25" />
+
+            <!-- 検証と型変換 → 中核のロジック（一直線 y=138） -->
+            <path d="M 352 138 L 428 138" fill="none" stroke="#1c1b19" stroke-opacity="0.62" stroke-width="1.35" marker-end="url(#base-ok)" />
+            <circle cx="352" cy="138" r="2.6" fill="#ffffff" stroke="#686663" stroke-width="1.3" />
+          </svg>
+
+          <div class="node node-std" style="left: 18px; top: 78px; width: 112px; height: 40px; z-index: 4">生の入力</div>
+          <div class="node node-err-hatch" style="left: 18px; top: 158px; width: 112px; height: 40px; z-index: 4"><span class="err-ko">エラー</span></div>
+          <div class="node node-hero" style="left: 220px; top: 114px; width: 124px; height: 48px; z-index: 5">検証と型変換</div>
+          <div class="node node-core" style="left: 436px; top: 118px; width: 156px; height: 40px; z-index: 4">中核のロジック</div>
+
+          <div class="anno ink" style="left: 350px; top: 116px; width: 60px; text-align: center; z-index: 6">有効な型</div>
+          <div class="anno shu" style="left: 146px; top: 185px; width: 56px; text-align: center; z-index: 6">不正な値</div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           基本 5 パターン（確定済みの表面・輪郭システム）
+           ================================================================== -->
+      <section>
+        <div class="sec-head">
+          <h2>基本 5 パターン（要素の表面・輪郭システム）</h2>
+          <p>色や図形種別とは独立した、面・枠・影の 5 つの基本パターンです（特殊な要件では柔軟に調整可）。影のオフセット量は主役・通常を問わず一律とします。</p>
+        </div>
+
+        <div class="spec-grid base">
+          <!-- 1. 影なしフラット -->
+          <div class="spec-card">
+            <div class="spec-title">1. 影なしフラット</div>
+            <div class="spec-canvas">
+              <div class="plane-ext-tint" style="left: 0; top: 6px; width: 78px; height: 68px"><span class="plane-cap" style="top: 8px; left: 10px">領域 A</span></div>
+              <div class="shell-boundary" style="left: 90px; top: 6px; width: 184px; height: 68px">
+                <span class="plane-cap ai" style="top: 8px; left: 10px">領域 B</span>
+                <div class="inner-sanctuary" style="left: 86px; top: 10px; width: 88px; height: 48px">
+                  <span class="plane-cap" style="top: 6px; left: 10px">領域 C</span>
+                </div>
+              </div>
+            </div>
+            <p class="spec-desc">枠なし・影なし。色面だけで背景（地）や包含階層を区切る。</p>
+          </div>
+
+          <!-- 2. 影ありフラット -->
+          <div class="spec-card">
+            <div class="spec-title">2. 影ありフラット</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <div class="node node-std" style="left: 12px; top: 21px; width: 76px; height: 38px; font-size: 12px">要素 A</div>
+              <div class="node node-core" style="left: 99px; top: 21px; width: 76px; height: 38px; font-size: 12px">要素 B</div>
+              <div class="node node-hero" style="left: 186px; top: 21px; width: 76px; height: 38px; font-size: 12px">要素 C</div>
+            </div>
+            <p class="spec-desc">枠なし・一律の硬質影あり。実体となるノードを地から浮かせる。</p>
+          </div>
+
+          <!-- 3. 斜線ハッチ塗り -->
+          <div class="spec-card">
+            <div class="spec-title">3. 斜線ハッチ塗り</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <div class="node node-err-hatch" style="left: 72px; top: 21px; width: 130px; height: 40px"><span class="err-ko">斜線要素</span></div>
+            </div>
+            <p class="spec-desc">枠なし・影なしの斜線パターン塗り。異常系・無効領域・パディングを示す。</p>
+          </div>
+
+          <!-- 4. 半透明面 -->
+          <div class="spec-card">
+            <div class="spec-title">4. 半透明面</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <div style="position: absolute; left: 26px; top: 10px; width: 64px; height: 62px; background: #ffffff; border-radius: 2px; box-shadow: 2px 2px 0 rgba(28,32,38,0.10)"></div>
+              <div style="position: absolute; left: 106px; top: 10px; width: 64px; height: 62px; background: #ffffff; border-radius: 2px; box-shadow: 2px 2px 0 rgba(28,32,38,0.10)"></div>
+              <div style="position: absolute; left: 186px; top: 10px; width: 64px; height: 62px; background: #ffffff; border-radius: 2px; box-shadow: 2px 2px 0 rgba(28,32,38,0.10)"></div>
+              <div style="position: absolute; left: 10px; top: 28px; width: 254px; height: 26px; background: rgba(35,116,171,0.18); border-radius: 2px; display: flex; align-items: center; padding-left: 10px; font-size: 11px; font-weight: 700; color: #19557e">横断・重なり面</div>
+            </div>
+            <p class="spec-desc">枠なし・影なしの透過面。背後の輪郭や目盛りを透かしたい場面に使う。</p>
+          </div>
+
+          <!-- 5. 実線枠 -->
+          <div class="spec-card">
+            <div class="spec-title">5. 実線枠</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <div class="node node-outlined" style="left: 72px; top: 21px; width: 130px; height: 40px">実線要素</div>
+            </div>
+            <p class="spec-desc">実線枠・影なし。メモリ配列の隣接セル区切りや抽象契約に使う。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           矢印・線の基本ルール（線種 2 パターン ＋ 端点 2 密度）
+           ================================================================== -->
+      <section>
+        <div class="sec-head">
+          <h2>矢印・線の基本ルール（線種と端点）</h2>
+          <p>面パターンと同じく特定の色を固定せず、線種は「実線／破線」の 2 パターンのみを基本とします（特殊要件では調整可）。強調や異常系は配色の役割（標準色・アクセント色・警告色）を重ねて表します。</p>
+        </div>
+
+        <div class="spec-grid base">
+          <!-- 1. 実線 -->
+          <div class="spec-card">
+            <div class="spec-title">1. 実線</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <svg class="canvas" viewBox="0 0 274 82">
+                <defs>
+                  <marker id="ar-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#64625f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                  <marker id="ar-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#2374ab" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                  <marker id="ar-shu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#b23d2b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                  <marker id="ar-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#85888e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                </defs>
+                <path d="M 20 27 L 116 27" fill="none" stroke="#64625f" stroke-width="1.3" marker-end="url(#ar-ink)" />
+                <circle cx="20" cy="27" r="2.5" fill="#ffffff" stroke="#64625f" stroke-width="1.25" />
+
+                <path d="M 20 55 L 116 55" fill="none" stroke="#2374ab" stroke-width="1.3" marker-end="url(#ar-ai)" />
+                <circle cx="20" cy="55" r="2.5" fill="#ffffff" stroke="#2374ab" stroke-width="1.3" />
+              </svg>
+              <div class="anno ink" style="left: 130px; top: 20px">通常（標準色）</div>
+              <div class="anno ai" style="left: 130px; top: 48px">強調（アクセント色）</div>
+            </div>
+            <p class="spec-desc">主経路・通常の処理・依存・時間軸。意味の強調はアクセント色などで重ねて使い分ける。</p>
+          </div>
+
+          <!-- 2. 破線 -->
+          <div class="spec-card">
+            <div class="spec-title">2. 破線</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <svg class="canvas" viewBox="0 0 274 82">
+                <path d="M 20 19 L 116 19" fill="none" stroke="#b23d2b" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#ar-shu)" />
+                <circle cx="20" cy="19" r="2.4" fill="#ffffff" stroke="#b23d2b" stroke-width="1.25" />
+
+                <path d="M 20 42 L 116 42" fill="none" stroke="#85888e" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar-sub)" />
+                <circle cx="20" cy="42" r="2.4" fill="#ffffff" stroke="#85888e" stroke-width="1.2" />
+
+                <line x1="18" y1="64" x2="116" y2="64" stroke="#2374ab" stroke-opacity="0.72" stroke-width="1.25" stroke-dasharray="4 3" />
+              </svg>
+              <div class="anno shu" style="left: 130px; top: 12px">異常・リスク（警告色）</div>
+              <div class="anno" style="left: 130px; top: 35px">間接・補助（標準色）</div>
+              <div class="anno ai" style="left: 130px; top: 57px">基準線（矢尻なし）</div>
+            </div>
+            <p class="spec-desc">主経路と区別したい線。異常系では色だけに頼らず破線と組にし、矢尻を外せば基準線にも使える。</p>
+          </div>
+
+          <!-- 端点：通常図 -->
+          <div class="spec-card">
+            <div class="spec-title">端点：通常図（構成図・フロー図）</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <div class="node node-std" style="left: 14px; top: 12px; width: 64px; height: 28px; font-size: 11px">始点</div>
+              <div class="node node-std" style="left: 196px; top: 42px; width: 64px; height: 28px; font-size: 11px">終点</div>
+              <svg class="canvas" viewBox="0 0 274 82">
+                <path d="M 86 26 L 128 26 Q 137 26 137 35 L 137 47 Q 137 56 146 56 L 188 56" fill="none" stroke="#64625f" stroke-width="1.25" marker-end="url(#ar-ink)" />
+                <circle cx="86" cy="26" r="2.5" fill="#ffffff" stroke="#64625f" stroke-width="1.25" />
+              </svg>
+              <div class="anno" style="left: 18px; top: 52px; font-size: 10px">離隔 ＋ 中抜き丸</div>
+              <div class="anno" style="left: 148px; top: 14px; font-size: 10px">角丸直角 ＋ 開き矢尻</div>
+            </div>
+            <p class="spec-desc">要素から一定の余白を取り、中抜き始点丸と開き矢尻で方向と端点を明確にする。</p>
+          </div>
+
+          <!-- 端点：高密度図 -->
+          <div class="spec-card">
+            <div class="spec-title">端点：高密度図（ガントチャート等）</div>
+            <div class="spec-canvas" style="background: #f6f7f9; border-radius: 2px">
+              <div class="g2-bar-done" style="left: 24px; top: 14px; width: 76px"></div>
+              <div class="g2-bar-plan" style="left: 100px; top: 38px; width: 76px"></div>
+              <div class="g2-bar-plan" style="left: 176px; top: 60px; width: 76px"></div>
+              <svg class="canvas" viewBox="0 0 274 82">
+                <path d="M 102 21 L 108 21 Q 112 21 112 25 L 112 36" fill="none" stroke="#64625f" stroke-width="1.1" marker-end="url(#ar-ink)" />
+                <path d="M 178 45 L 184 45 Q 188 45 188 49 L 188 58" fill="none" stroke="#64625f" stroke-width="1.1" marker-end="url(#ar-ink)" />
+              </svg>
+              <div class="anno" style="left: 132px; top: 12px; font-size: 10px">始点丸なし・最小折れ L 字</div>
+            </div>
+            <p class="spec-desc">間隔が狭い図では中抜き丸と広い余白を省き、開き矢尻の統一感だけを残して絡みを防ぐ。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           配色の方針と標準テンプレート（デフォルト自由 ＋ 段階スケール 1 案）
+           ================================================================== -->
+      <section>
+        <div class="sec-head">
+          <h2>配色の方針と標準テンプレート（1 案）</h2>
+          <p>配色そのものの指定はスコープ外（デフォルト自由）です。方向性として「無彩色をベースに有彩色を少数へ絞る」「WCAG コントラスト比を満たす」「色だけで意味を伝えない」を推奨し、そのまま使える段階スケールと調和する追加色相を 1 案として用意します。</p>
+        </div>
+
+        <!-- 無彩色 8 段階 -->
+        <div class="pal-block">
+          <div class="pal-label-row">
+            <span class="pal-heading">無彩色（Neutral・8 段階）</span>
+            <span class="pal-hint">白 #ffffff ／ 共通の影 #1c2026（10%）と併用</span>
+          </div>
+          <div class="pal-ramp8">
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #f6f7f9; border: 1px solid #eceef1; color: #4f5257">50</div>
+              <div class="pal-hex">#f6f7f9</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #eaeef2; color: #4f5257">100</div>
+              <div class="pal-hex">#eaeef2</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #d5dce4; color: #4f5257">200</div>
+              <div class="pal-hex">#d5dce4</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #858e9a; color: #ffffff">400</div>
+              <div class="pal-hex">#858e9a</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #676a70; color: #ffffff">500</div>
+              <div class="pal-hex">#676a70</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #4f5257; color: #ffffff">600</div>
+              <div class="pal-hex">#4f5257</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #373b42; color: #ffffff">700</div>
+              <div class="pal-hex">#373b42</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #1c1b19; color: #ffffff">900</div>
+              <div class="pal-hex">#1c1b19</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ベース青 8 段階 -->
+        <div class="pal-block">
+          <div class="pal-label-row">
+            <span class="pal-heading">ベース色相：青（Blue・8 段階）</span>
+            <span class="pal-hint">50–200 淡面 ／ 300–500 枠・ハッチ・中調 ／ 600–800 主塗り・文字（白文字 AA）</span>
+          </div>
+          <div class="pal-ramp8">
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #f2f8fd; border: 1px solid #e3eef7; color: #1d618f">50</div>
+              <div class="pal-hex">#f2f8fd</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #e3f1fb; color: #1d618f">100</div>
+              <div class="pal-hex">#e3f1fb</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #c4e1f5; color: #164a6e">200</div>
+              <div class="pal-hex">#c4e1f5</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #92c4e6; color: #164a6e">300</div>
+              <div class="pal-hex">#92c4e6</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #3a8ec4; color: #ffffff">500</div>
+              <div class="pal-hex">#3a8ec4</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #2374ab; color: #ffffff">600</div>
+              <div class="pal-hex">#2374ab</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #1d618f; color: #ffffff">700</div>
+              <div class="pal-hex">#1d618f</div>
+            </div>
+            <div class="pal-step">
+              <div class="pal-swatch" style="background: #164a6e; color: #ffffff">800</div>
+              <div class="pal-hex">#164a6e</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 調和する追加色相（6 色相 × 4 段階） -->
+        <div class="pal-block">
+          <div class="pal-label-row">
+            <span class="pal-heading">追加色相（6 色相・各 4 段階）</span>
+            <span class="pal-hint">淡：面 ／ 中：枠・ハッチ ／ 主：塗り・線 ／ 濃：文字</span>
+          </div>
+          <div class="pal-ext-grid">
+            <div class="pal-ext-card">
+              <div class="pal-ext-title">赤（Red）</div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #fdeff1; border: 1px solid rgba(28, 32, 38, 0.08)"></span><span class="pal-ext-meta"><b>淡</b>#fdeff1</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #f2b8c0"></span><span class="pal-ext-meta"><b>中</b>#f2b8c0</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #d0283d"></span><span class="pal-ext-meta"><b>主</b>#d0283d</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #a01b2d"></span><span class="pal-ext-meta"><b>濃</b>#a01b2d</span></div>
+              <div class="pal-preview-chips">
+                <div class="pal-mini-chip" style="background: #d0283d; color: #ffffff">主 5.2</div>
+                <div class="pal-mini-chip" style="background: #fdeff1; color: #a01b2d">濃 7.0</div>
+              </div>
+            </div>
+
+            <div class="pal-ext-card">
+              <div class="pal-ext-title">琥珀（Amber）</div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #fff0e5; border: 1px solid rgba(28, 32, 38, 0.08)"></span><span class="pal-ext-meta"><b>淡</b>#fff0e5</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #ffc393"></span><span class="pal-ext-meta"><b>中</b>#ffc393</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #ff8f00"></span><span class="pal-ext-meta"><b>主</b>#ff8f00</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #924500"></span><span class="pal-ext-meta"><b>濃</b>#924500</span></div>
+              <div class="pal-preview-chips">
+                <div class="pal-mini-chip" style="background: #ff8f00; color: #1c1b19">主 7.5</div>
+                <div class="pal-mini-chip" style="background: #fff0e5; color: #924500">濃 6.1</div>
+              </div>
+            </div>
+
+            <div class="pal-ext-card">
+              <div class="pal-ext-title">黄（Yellow）</div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #fef8de; border: 1px solid rgba(28, 32, 38, 0.08)"></span><span class="pal-ext-meta"><b>淡</b>#fef8de</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #ffd183"></span><span class="pal-ext-meta"><b>中</b>#ffd183</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #f2d040"></span><span class="pal-ext-meta"><b>主</b>#f2d040</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #935921"></span><span class="pal-ext-meta"><b>濃</b>#935921</span></div>
+              <div class="pal-preview-chips">
+                <div class="pal-mini-chip" style="background: #f2d040; color: #1c1b19">主 11.4</div>
+                <div class="pal-mini-chip" style="background: #fef8de; color: #935921">濃 5.3</div>
+              </div>
+            </div>
+
+            <div class="pal-ext-card">
+              <div class="pal-ext-title">緑（Green）</div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #e9f8f1; border: 1px solid rgba(28, 32, 38, 0.08)"></span><span class="pal-ext-meta"><b>淡</b>#e9f8f1</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #86d4b3"></span><span class="pal-ext-meta"><b>中</b>#86d4b3</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #0a8754"></span><span class="pal-ext-meta"><b>主</b>#0a8754</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #08633e"></span><span class="pal-ext-meta"><b>濃</b>#08633e</span></div>
+              <div class="pal-preview-chips">
+                <div class="pal-mini-chip" style="background: #0a8754; color: #ffffff">主 4.6</div>
+                <div class="pal-mini-chip" style="background: #e9f8f1; color: #08633e">濃 6.7</div>
+              </div>
+            </div>
+
+            <div class="pal-ext-card">
+              <div class="pal-ext-title">紫（Purple）</div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #f7f0fd; border: 1px solid rgba(28, 32, 38, 0.08)"></span><span class="pal-ext-meta"><b>淡</b>#f7f0fd</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #d7b8f5"></span><span class="pal-ext-meta"><b>中</b>#d7b8f5</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #9146cf"></span><span class="pal-ext-meta"><b>主</b>#9146cf</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #712eb0"></span><span class="pal-ext-meta"><b>濃</b>#712eb0</span></div>
+              <div class="pal-preview-chips">
+                <div class="pal-mini-chip" style="background: #9146cf; color: #ffffff">主 5.3</div>
+                <div class="pal-mini-chip" style="background: #f7f0fd; color: #712eb0">濃 6.9</div>
+              </div>
+            </div>
+
+            <div class="pal-ext-card">
+              <div class="pal-ext-title">桃（Rose）</div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #fdf0f6; border: 1px solid rgba(28, 32, 38, 0.08)"></span><span class="pal-ext-meta"><b>淡</b>#fdf0f6</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #f7b2d3"></span><span class="pal-ext-meta"><b>中</b>#f7b2d3</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #d4267c"></span><span class="pal-ext-meta"><b>主</b>#d4267c</span></div>
+              <div class="pal-ext-row"><span class="pal-ext-dot" style="background: #9e195b"></span><span class="pal-ext-meta"><b>濃</b>#9e195b</span></div>
+              <div class="pal-preview-chips">
+                <div class="pal-mini-chip" style="background: #d4267c; color: #ffffff">主 4.8</div>
+                <div class="pal-mini-chip" style="background: #fdf0f6; color: #9e195b">濃 6.9</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="pal-foot">
+          段階の用途は固定せず、背景面には淡段階（50–200）、枠・ハッチには中段階（300–500）、主塗りや線には主段階（明度に応じて白または墨文字を選択）、淡面上の文字には濃段階（700–900）を目安に自由に組み合わせます。題材に合わせてまったく別の色相へ差し替える場合も、この明度・コントラストのバランスを保つと落ち着きと視認性を両立できます。
+        </p>
+      </section>
+
+      <!-- ==================================================================
+           実験 1：並行処理と並列処理（基本 5 パターンによる実践テスト）
+           ================================================================== -->
+      <section>
+        <div class="sec-head">
+          <h2>実験 1：並行処理と並列処理</h2>
+          <p>基本 5 パターン（影なしフラット＋影ありフラット）と同一の配色・矢印・上置き見出しルールだけで組んだ実践例。</p>
+        </div>
+
+        <div class="diagram base" style="height: 184px">
+          <!-- 上置き見出し（並行処理 ／ 並列処理） -->
+          <span class="outer-cap" style="left: 0; top: 4px; z-index: 3">並行処理</span>
+          <span class="outer-cap" style="left: 328px; top: 4px; z-index: 3">並列処理</span>
+
+          <!-- 背景の地（影なしフラット・左右対称） -->
+          <div class="plane-ext-tint" style="left: 0; top: 24px; width: 304px; height: 152px; z-index: 1"></div>
+          <div class="plane-ext-tint" style="left: 328px; top: 24px; width: 304px; height: 152px; z-index: 1"></div>
+
+          <!-- 左：並行処理（1 コアで交互に実行） -->
+          <span class="lane-label" style="left: 16px; top: 72px; z-index: 3">コア 1</span>
+          <div class="node task-a" style="left: 68px; top: 72px; width: 50px; height: 34px; z-index: 4">A</div>
+          <div class="node task-b" style="left: 122px; top: 72px; width: 50px; height: 34px; z-index: 4">B</div>
+          <div class="node task-a" style="left: 176px; top: 72px; width: 50px; height: 34px; z-index: 4">A</div>
+          <div class="node task-b" style="left: 230px; top: 72px; width: 50px; height: 34px; z-index: 4">B</div>
+
+          <!-- 右：並列処理（2 コアで同時に実行） -->
+          <span class="lane-label" style="left: 344px; top: 48px; z-index: 3">コア 1</span>
+          <div class="node task-a" style="left: 396px; top: 48px; width: 104px; height: 34px; z-index: 4">タスク A</div>
+
+          <span class="lane-label" style="left: 344px; top: 96px; z-index: 3">コア 2</span>
+          <div class="node task-b" style="left: 396px; top: 96px; width: 104px; height: 34px; z-index: 4">タスク B</div>
+
+          <!-- 時間軸（左右同一スケール） -->
+          <svg class="canvas" viewBox="0 0 632 184" style="z-index: 5">
+            <defs>
+              <marker id="exp1-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#676a70" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+
+            <path d="M 68 152 L 280 152" fill="none" stroke="#676a70" stroke-opacity="0.7" stroke-width="1.2" marker-end="url(#exp1-time)" />
+            <circle cx="68" cy="152" r="2.4" fill="#ffffff" stroke="#8e8c89" stroke-width="1.2" />
+
+            <path d="M 396 152 L 608 152" fill="none" stroke="#676a70" stroke-opacity="0.7" stroke-width="1.2" marker-end="url(#exp1-time)" />
+            <circle cx="396" cy="152" r="2.4" fill="#ffffff" stroke="#8e8c89" stroke-width="1.2" />
+          </svg>
+
+          <div class="anno" style="left: 254px; top: 135px; z-index: 6">時間</div>
+          <div class="anno" style="left: 582px; top: 135px; z-index: 6">時間</div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           実験 2：新機能リリース開発計画（実務レベル・独自設計ガントチャート）
+           ================================================================== -->
+      <section>
+        <div class="sec-head">
+          <h2>実験 2：新機能リリース開発計画（実務レベル・ガントチャート）</h2>
+          <p>情報設計の原則（冗長列の削減・サマリーバー・基準日超過スリップ・クリティカルパスと遅延影響線の分離）を基本 5 パターンへ統合した独自設計。</p>
+        </div>
+
+        <div class="diagram-wide base" style="height: 678px">
+          <!-- タイトル・サマリー指標・凡例 -->
+          <div class="g2-head-title">決済 API v2 移行・リリース計画</div>
+
+          <div class="g2-kpi-strip">
+            <span>基準日：<b>2026/05/29</b></span>
+            <span class="g2-kpi-sep">|</span>
+            <span>全体進捗：<b>29%</b></span>
+            <span class="g2-kpi-sep">|</span>
+            <span class="kpi-alert">遅延：1 件（1.3 +3 営業日）</span>
+            <span class="g2-kpi-sep">|</span>
+            <span>次ゲート：<b>M2 リリース判定（6/26）</b></span>
+          </div>
+
+          <div class="g2-legend">
+            <span class="g2-legend-item"><span class="g2-swatch" style="background: #4e6073; box-shadow: 2px 2px 0 rgba(28,32,38,0.10)"></span>完了</span>
+            <span class="g2-legend-item"><span class="g2-swatch" style="background: linear-gradient(90deg, #2374ab 50%, #e8eef5 50%); box-shadow: 2px 2px 0 rgba(28,32,38,0.10)"></span>進行中</span>
+            <span class="g2-legend-item"><span class="g2-swatch" style="background: #ffffff; border: 1px solid rgba(28,32,38,0.26)"></span>未着手</span>
+            <span class="g2-legend-item"><span class="g2-swatch" style="background: repeating-linear-gradient(-45deg, transparent, transparent 3px, rgba(178,61,43,0.32) 3px, rgba(178,61,43,0.32) 4.5px), #ffffff"></span>遅延見込</span>
+            <span class="g2-legend-item"><span class="g2-swatch" style="background: rgba(35,116,171,0.14)"></span>コード凍結</span>
+            <span class="g2-legend-item"><span class="g2-swatch" style="height: 6px; border-radius: 3px; background: linear-gradient(90deg, #6c7f93 45%, #d5dde7 45%)"></span>フェーズ</span>
+          </div>
+
+          <!-- 月ヘッダー（2 段カレンダー上段：6/1 = x:530, 7/1 = x:838） -->
+          <div class="g2-month" style="left: 320px; width: 210px; border-left: none; padding-left: 0">5 月</div>
+          <div class="g2-month" style="left: 530px; width: 308px">6 月</div>
+          <div class="g2-month" style="left: 838px; width: 182px">7 月</div>
+
+          <!-- 左テーブル列見出し（3 列に厳選しタイムライン幅 700px ＋ 左右余白 8px を確保） -->
+          <span class="g2-col-h" style="left: 10px">WBS・作業項目</span>
+          <span class="g2-col-h" style="left: 224px; width: 36px; text-align: center">担当</span>
+          <span class="g2-col-h" style="left: 262px; width: 42px; text-align: right">進捗</span>
+
+          <!-- 週ヘッダー（10 週 × 70px ＝ 1 営業日 14px） -->
+          <span class="g2-week-h" style="left: 320px">5/11</span>
+          <span class="g2-week-h" style="left: 390px">5/18</span>
+          <span class="g2-week-h" style="left: 460px">5/25</span>
+          <span class="g2-week-h" style="left: 530px">6/1</span>
+          <span class="g2-week-h" style="left: 600px">6/8</span>
+          <span class="g2-week-h" style="left: 670px">6/15</span>
+          <span class="g2-week-h" style="left: 740px">6/22</span>
+          <span class="g2-week-h" style="left: 810px">6/29</span>
+          <span class="g2-week-h" style="left: 880px">7/6</span>
+          <span class="g2-week-h" style="left: 950px">7/13</span>
+
+          <!-- 基準日・凍結期間ラベル -->
+          <span class="g2-tag-today" style="left: 493px">5/29 時点</span>
+          <span class="g2-tag-freeze" style="left: 740px">コード凍結</span>
+
+          <!-- 1. 影なしフラット：交互の週背景帯 -->
+          <div class="g2-week-alt" style="left: 390px; z-index: 0"></div>
+          <div class="g2-week-alt" style="left: 530px; z-index: 0"></div>
+          <div class="g2-week-alt" style="left: 670px; z-index: 0"></div>
+          <div class="g2-week-alt" style="left: 810px; z-index: 0"></div>
+          <div class="g2-week-alt" style="left: 950px; z-index: 0"></div>
+
+          <!-- 4. 半透明面：コード凍結期間帯（Week 6: 6/22–6/26） -->
+          <div class="g2-freeze-band" style="left: 740px; top: 114px; width: 70px; height: 560px; z-index: 2"></div>
+
+          <!-- 1. 影なしフラット：フェーズ見出し行（4 行） -->
+          <div class="g2-phase-row" style="top: 114px; z-index: 1">1　要件・設計・基盤</div>
+          <div class="g2-phase-row" style="top: 254px; z-index: 1">2　アプリ実装</div>
+          <div class="g2-phase-row" style="top: 366px; z-index: 1">3　品質・結合検証</div>
+          <div class="g2-phase-row" style="top: 534px; z-index: 1">4　段階リリース・運用移管</div>
+
+          <!-- フェーズ・サマリーバー（クリーンな細フラットバー：進捗・遅延を正確に反映） -->
+          <div class="g2-summary" style="left: 320px; top: 125px; width: 252px; z-index: 3">
+            <div class="g2-summary-fill" style="width: 184px"></div>
+            <div class="g2-summary-slip" style="width: 42px"></div>
+          </div>
+          <div class="g2-summary" style="left: 460px; top: 265px; width: 210px; z-index: 3">
+            <div class="g2-summary-fill" style="width: 51px"></div>
+          </div>
+          <div class="g2-summary" style="left: 670px; top: 377px; width: 140px; z-index: 3"></div>
+          <div class="g2-summary" style="left: 810px; top: 545px; width: 210px; z-index: 3"></div>
+
+          <!-- 罫線・月区切り・基準日線（SVG z-index: 2） -->
+          <svg class="canvas" viewBox="0 0 1028 678" style="z-index: 2">
+            <!-- ヘッダー＆上下外枠線 -->
+            <line x1="320" y1="74" x2="1028" y2="74" stroke="#1c1b19" stroke-opacity="0.14" stroke-width="1" />
+            <line x1="0" y1="114" x2="1028" y2="114" stroke="#1c1b19" stroke-opacity="0.22" stroke-width="1" />
+            <line x1="0" y1="674" x2="1028" y2="674" stroke="#1c1b19" stroke-opacity="0.18" stroke-width="1" />
+
+            <!-- 左パネルとタイムラインの境界線（タイムライン開始 320px との間に 8px 余白） -->
+            <line x1="312" y1="114" x2="312" y2="674" stroke="#1c1b19" stroke-opacity="0.18" stroke-width="1" />
+
+            <!-- 月境界の縦線（6/1 = x:530, 7/1 = x:838） -->
+            <line x1="838" y1="114" x2="838" y2="674" stroke="#1c1b19" stroke-opacity="0.10" stroke-width="1" />
+
+            <!-- 左テーブルのタスク間水平ヘアライン -->
+            <line x1="10" y1="170" x2="312" y2="170" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="198" x2="312" y2="198" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="226" x2="312" y2="226" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="310" x2="312" y2="310" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="338" x2="312" y2="338" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="422" x2="312" y2="422" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="450" x2="312" y2="450" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="478" x2="312" y2="478" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="506" x2="312" y2="506" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="590" x2="312" y2="590" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="618" x2="312" y2="618" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+            <line x1="10" y1="646" x2="312" y2="646" stroke="#1c1b19" stroke-opacity="0.06" stroke-width="1" />
+
+            <!-- 基準日縦破線（5/29 終業時点 x=530） -->
+            <line x1="530" y1="114" x2="530" y2="674" stroke="#2374ab" stroke-opacity="0.65" stroke-width="1.25" stroke-dasharray="4 3" />
+          </svg>
+
+          <!-- 左テーブル各タスク行 -->
+          <!-- Phase 1 -->
+          <div class="g2-row" style="top: 142px; z-index: 4">
+            <span class="g2-c-wbs">1.1</span>
+            <span class="g2-c-name">要件定義・非機能合意</span>
+            <span class="g2-c-owner">PM</span>
+            <span class="g2-c-prog">100%</span>
+          </div>
+          <div class="g2-row" style="top: 170px; z-index: 4">
+            <span class="g2-c-wbs">1.2</span>
+            <span class="g2-c-name">API・DB スキーマ設計</span>
+            <span class="g2-c-owner">BE</span>
+            <span class="g2-c-prog">100%</span>
+          </div>
+          <div class="g2-row gate" style="top: 198px; z-index: 4">
+            <span class="g2-c-wbs">M1</span>
+            <span class="g2-c-name">設計凍結レビュー</span>
+            <span class="g2-c-owner">EM</span>
+            <span class="g2-c-prog">承認済</span>
+          </div>
+          <div class="g2-row alert" style="top: 226px; z-index: 4">
+            <span class="g2-c-wbs">1.3</span>
+            <span class="g2-c-name">認証・監査ログ基盤</span>
+            <span class="g2-c-owner">SRE</span>
+            <span class="g2-c-prog">75% !</span>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="g2-row" style="top: 282px; z-index: 4">
+            <span class="g2-c-wbs">2.1</span>
+            <span class="g2-c-name">決済・取消 API 実装</span>
+            <span class="g2-c-owner">BE</span>
+            <span class="g2-c-prog">35%</span>
+          </div>
+          <div class="g2-row" style="top: 310px; z-index: 4">
+            <span class="g2-c-wbs">2.2</span>
+            <span class="g2-c-name">決済フロー画面実装</span>
+            <span class="g2-c-owner">FE</span>
+            <span class="g2-c-prog">30%</span>
+          </div>
+          <div class="g2-row" style="top: 338px; z-index: 4">
+            <span class="g2-c-wbs">2.3</span>
+            <span class="g2-c-name">Webhook・リトライ実装</span>
+            <span class="g2-c-owner">BE</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="g2-row" style="top: 394px; z-index: 4">
+            <span class="g2-c-wbs">3.1</span>
+            <span class="g2-c-name">結合・異常系テスト</span>
+            <span class="g2-c-owner">QA</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+          <div class="g2-row" style="top: 422px; z-index: 4">
+            <span class="g2-c-wbs">3.2</span>
+            <span class="g2-c-name">負荷・セキュリティ検証</span>
+            <span class="g2-c-owner">SRE</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+          <div class="g2-row" style="top: 450px; z-index: 4">
+            <span class="g2-c-wbs">3.3</span>
+            <span class="g2-c-name">ステージング受入確認</span>
+            <span class="g2-c-owner">PM</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+          <div class="g2-row" style="top: 478px; z-index: 4">
+            <span class="g2-c-wbs">3.4</span>
+            <span class="g2-c-name">監視アラート・運用手順</span>
+            <span class="g2-c-owner">SRE</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+          <div class="g2-row gate" style="top: 506px; z-index: 4">
+            <span class="g2-c-wbs">M2</span>
+            <span class="g2-c-name">リリース判定ゲート</span>
+            <span class="g2-c-owner">EM</span>
+            <span class="g2-c-prog">予定</span>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="g2-row" style="top: 562px; z-index: 4">
+            <span class="g2-c-wbs">4.1</span>
+            <span class="g2-c-name">カナリア配信（10% 切替）</span>
+            <span class="g2-c-owner">SRE</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+          <div class="g2-row gate" style="top: 590px; z-index: 4">
+            <span class="g2-c-wbs">M3</span>
+            <span class="g2-c-name">全面切替の承認</span>
+            <span class="g2-c-owner">EM</span>
+            <span class="g2-c-prog">予定</span>
+          </div>
+          <div class="g2-row" style="top: 618px; z-index: 4">
+            <span class="g2-c-wbs">4.2</span>
+            <span class="g2-c-name">全ユーザー公開（100%）</span>
+            <span class="g2-c-owner">BE</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+          <div class="g2-row" style="top: 646px; z-index: 4">
+            <span class="g2-c-wbs">4.3</span>
+            <span class="g2-c-name">重点監視・運用移管</span>
+            <span class="g2-c-owner">SRE</span>
+            <span class="g2-c-prog">0%</span>
+          </div>
+
+          <!-- 右タイムライン：バー＆マイルストーン（1 営業日 ＝ 14px） -->
+          <!-- 1.1, 1.2 完了（2. 影ありフラット） -->
+          <div class="g2-bar-done" style="left: 320px; top: 149px; width: 70px; z-index: 4"></div>
+          <div class="g2-bar-done" style="left: 390px; top: 177px; width: 70px; z-index: 4"></div>
+          <!-- M1 承認済ダイヤ（5/22 = x:460） -->
+          <div class="g2-diamond done" style="left: 455.5px; top: 207.5px; z-index: 5"></div>
+          <span class="g2-ms-date" style="left: 470px; top: 205px; z-index: 5">5/22</span>
+
+          <!-- 1.3 遅延：実績 75%（5/18–5/29: 390..530 朱ベタ）＋ 基準日超過スリップ（6/1–6/3: 530..572 3. 斜線ハッチ塗り） -->
+          <div class="g2-bar-delay-done" style="left: 390px; top: 233px; width: 140px; z-index: 4"></div>
+          <div class="g2-bar-delay-slip" style="left: 530px; top: 233px; width: 42px; z-index: 5"></div>
+          <div class="g2-alert-note" style="left: 580px; top: 215px; z-index: 5">+3 営業日遅延（結合まで余裕 7 営業日）</div>
+
+          <!-- 2.1, 2.2 進行中（2. 影ありフラット ＋ 青進捗バー） -->
+          <div class="g2-bar-active" style="left: 460px; top: 289px; width: 210px; z-index: 4">
+            <div class="g2-bar-fill" style="width: 74px"></div>
+          </div>
+          <div class="g2-bar-active" style="left: 460px; top: 317px; width: 210px; z-index: 4">
+            <div class="g2-bar-fill" style="width: 63px"></div>
+          </div>
+          <!-- 2.3 未着手（5. 実線枠） -->
+          <div class="g2-bar-plan" style="left: 530px; top: 345px; width: 140px; z-index: 4"></div>
+
+          <!-- 3.1–3.4 未着手（5. 実線枠） -->
+          <div class="g2-bar-plan" style="left: 670px; top: 401px; width: 70px; z-index: 4"></div>
+          <div class="g2-bar-plan" style="left: 670px; top: 429px; width: 70px; z-index: 4"></div>
+          <div class="g2-bar-plan" style="left: 740px; top: 457px; width: 70px; z-index: 4"></div>
+          <div class="g2-bar-plan" style="left: 740px; top: 485px; width: 70px; z-index: 4"></div>
+          <!-- M2 リリース判定ゲート（6/26 = x:810） -->
+          <div class="g2-diamond plan" style="left: 805.5px; top: 515.5px; z-index: 5"></div>
+          <span class="g2-ms-date" style="left: 822px; top: 513px; z-index: 5">6/26</span>
+
+          <!-- 4.1, M3, 4.2, 4.3（すべて統一の 5. 実線枠） -->
+          <div class="g2-bar-plan" style="left: 810px; top: 569px; width: 70px; z-index: 4"></div>
+          <div class="g2-diamond plan" style="left: 875.5px; top: 599.5px; z-index: 5"></div>
+          <span class="g2-ms-date" style="left: 890px; top: 597px; z-index: 5">7/3</span>
+          <div class="g2-bar-plan" style="left: 880px; top: 625px; width: 70px; z-index: 4"></div>
+          <div class="g2-bar-plan" style="left: 950px; top: 653px; width: 70px; z-index: 4"></div>
+
+          <!-- 依存関係矢印（折り返し最小のクリーンな L 字・直線ルート） -->
+          <svg class="canvas" viewBox="0 0 1028 678" style="z-index: 5">
+            <defs>
+              <marker id="g2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+              <marker id="g2-arr-shu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#b23d2b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+
+            <!-- サマリーバー交差部の極小ブリッジ（Phase 3 行の背景色で 1.5px ずつ抜く） -->
+            <line x1="682" y1="374" x2="682" y2="386" stroke="#f3f5f8" stroke-width="4" />
+            <line x1="706" y1="374" x2="706" y2="386" stroke="#f3f5f8" stroke-width="4" />
+
+            <!-- 1.1 → 1.2（クリーンな 1 回折れ L 字） -->
+            <path d="M 392 156 L 398 156 Q 402 156 402 160 L 402 175" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- 1.2 → M1（垂直直線） -->
+            <path d="M 460 193 L 460 204" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- M1 → 2.1（1.3 の左をクリーンに迂回） -->
+            <path d="M 452 212 L 383 212 Q 379 212 379 216 L 379 292 Q 379 296 383 296 L 458 296" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- 2.1 → 3.1（クリーンな 1 回折れ L 字で 3.1 上端へ） -->
+            <path d="M 672 296 L 678 296 Q 682 296 682 300 L 682 399" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- 3.1 → 3.3（クリーンな 1 回折れ L 字） -->
+            <path d="M 742 408 L 748 408 Q 752 408 752 412 L 752 455" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- 3.3 → M2 -->
+            <path d="M 812 464 L 816 464 Q 820 464 820 468 L 820 498 Q 820 502 816 502 L 813 502 Q 810 502 810 505 L 810 512" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- M2 → 4.1（Phase 4 サマリーバーの左を完全無交差で迂回） -->
+            <path d="M 802 520 L 799 520 Q 795 520 795 524 L 795 572 Q 795 576 799 576 L 808 576" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- 4.1 → M3（垂直直線） -->
+            <path d="M 880 585 L 880 596" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- M3 → 4.2 -->
+            <path d="M 872 604 L 869 604 Q 865 604 865 608 L 865 628 Q 865 632 869 632 L 878 632" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+            <!-- 4.2 → 4.3（クリーンな 1 回折れ L 字） -->
+            <path d="M 952 632 L 958 632 Q 962 632 962 636 L 962 651" fill="none" stroke="#1c1b19" stroke-opacity="0.46" stroke-width="1.1" marker-end="url(#g2-arr)" />
+
+            <!-- 遅延影響線（朱破線）：1.3 スリップ末端 → 3.1 結合テスト（2.1 → 3.1 と平行に上端へ） -->
+            <path d="M 574 240 L 702 240 Q 706 240 706 244 L 706 399" fill="none" stroke="#b23d2b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#g2-arr-shu)" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           実験 3：テストダブル解説記事（文章 → 全体図 → 個別 5 図）
+           ================================================================== -->
+      <section class="demo-article">
+        <div class="sec-head">
+          <h2>実験 3：記事形式プレビュー「テストダブルの分類と 5 つの役割」</h2>
+          <p>実際の技術記事と同じ「文章 → 図 → 文章 → 図」のリズムに、全体像と 5 種の個別図をすべて基本 5 パターンで統一して組んだ検証例。</p>
+        </div>
+
+        <h3>テストダブルの全体像</h3>
+        <p class="body">
+          テストダブル（Test Double）とは、自動テストにおいて本物の依存先（データベースや外部の API など）の代わりに用いる代役である。本物をそのまま使うとテストが遅くなったり不安定になったり、実際にメールが送信されるといった副作用が起きたりするため、目的に応じた代役へ差し替える。
+        </p>
+        <p class="body">
+          テストダブルは、テスト対象とのやり取りの向きによって大きく 2 系統に分かれる。テスト対象へ入力を与えるスタブ系（ダミー・スタブ・フェイクの 3 種）と、テスト対象からの出力を監視して呼び出しを検証するモック系（モック・スパイの 2 種）である。前者は依存先の挙動を模倣する役割に留まるのに対し、後者は期待どおりに呼ばれたかの検証まで担う。
+        </p>
+
+        <figure>
+          <div class="diagram base" style="height: 288px">
+            <!-- 上置き見出し（スタブ系 ／ モック系） -->
+            <span class="outer-cap" style="left: 0; top: 48px; z-index: 3">スタブ系</span>
+            <span class="outer-cap" style="left: 446px; top: 48px; z-index: 3">モック系</span>
+
+            <!-- 左領域：スタブ系（1. 影なしフラット） -->
+            <div class="plane-ext-tint" style="left: 0; top: 68px; width: 186px; height: 212px; z-index: 1">
+              <span class="plane-cap">入力を模倣・検証なし</span>
+              <div class="td-card" style="left: 14px; top: 38px">
+                <span class="td-card-title">ダミー</span>
+                <span class="td-card-sub">引数を埋める空の代役</span>
+              </div>
+              <div class="td-card" style="left: 14px; top: 94px">
+                <span class="td-card-title">スタブ</span>
+                <span class="td-card-sub">固定の値を返す</span>
+              </div>
+              <div class="td-card" style="left: 14px; top: 150px">
+                <span class="td-card-title">フェイク</span>
+                <span class="td-card-sub">簡易な代替実装</span>
+              </div>
+            </div>
+
+            <!-- 右領域：モック系（1. 影なしフラット・淡青） -->
+            <div class="shell-boundary" style="left: 446px; top: 68px; width: 186px; height: 212px; z-index: 1">
+              <span class="plane-cap ai">出力を監視・検証</span>
+              <div class="td-card" style="left: 14px; top: 64px">
+                <span class="td-card-title">モック</span>
+                <span class="td-card-sub">事前設定で自動検証</span>
+              </div>
+              <div class="td-card" style="left: 14px; top: 124px">
+                <span class="td-card-title">スパイ</span>
+                <span class="td-card-sub">履歴を記録し後で検証</span>
+              </div>
+            </div>
+
+            <!-- 中央列：テストコード ＆ テスト対象（2. 影ありフラット） -->
+            <div class="node node-core" style="left: 256px; top: 16px; width: 120px; height: 38px; z-index: 4">テストコード</div>
+            <div class="node node-hero" style="left: 256px; top: 150px; width: 120px; height: 48px; z-index: 5">テスト対象</div>
+
+            <!-- 接続矢印 -->
+            <svg class="canvas" viewBox="0 0 632 288" style="z-index: 6">
+              <defs>
+                <marker id="td-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#1c1b19" stroke-opacity="0.58" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="td-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#2374ab" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="td-shu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 1.8 1.8 L 8 5 L 1.8 8.2" fill="none" stroke="#b23d2b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+
+              <path d="M 316 62 L 316 142" fill="none" stroke="#1c1b19" stroke-opacity="0.52" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="316" cy="62" r="2.6" fill="#ffffff" stroke="#7c7a77" stroke-width="1.25" />
+
+              <path d="M 194 174 L 248 174" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.3" marker-end="url(#td-ink)" />
+              <circle cx="194" cy="174" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <path d="M 384 174 L 438 174" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.3" marker-end="url(#td-ink)" />
+              <circle cx="384" cy="174" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <path d="M 384 35 L 529 35 Q 539 35 539 45 L 539 60" fill="none" stroke="#2374ab" stroke-width="1.3" marker-end="url(#td-ai)" />
+              <circle cx="384" cy="35" r="2.6" fill="#ffffff" stroke="#2374ab" stroke-width="1.3" />
+            </svg>
+
+            <div class="anno" style="left: 326px; top: 94px; z-index: 6">実行</div>
+            <div class="anno ink" style="left: 194px; top: 152px; width: 54px; text-align: center; z-index: 6">入力</div>
+            <div class="anno ink" style="left: 384px; top: 152px; width: 54px; text-align: center; z-index: 6">出力</div>
+            <div class="anno ai" style="left: 416px; top: 15px; width: 100px; text-align: center; z-index: 6">呼び出しを検証</div>
+          </div>
+          <figcaption>図 1：テストダブルの 2 系統（スタブ系・モック系）と 5 種類の全体像</figcaption>
+        </figure>
+
+        <!-- 1. ダミー -->
+        <h4>1. ダミー（Dummy）</h4>
+        <p class="body">
+          ダミーは、関数やコンストラクタの必須引数を埋めるためだけに渡す空のオブジェクトである。今回のテストケースでは一切参照されない依存先（たとえば割引額の計算テストにおけるロガー）を、型やシグネチャの要件を満たすためだけに用意するときに用いる。
+        </p>
+
+        <figure>
+          <div class="diagram base" style="height: 156px">
+            <span class="outer-cap" style="left: 444px; top: 8px; z-index: 3">スタブ系</span>
+            <div class="plane-ext-tint" style="left: 444px; top: 28px; width: 184px; height: 116px; z-index: 1">
+              <!-- 5. 実線枠：中身が空の軽量なプレースホルダ -->
+              <div class="node node-outlined" style="left: 16px; top: 32px; width: 152px; height: 52px; flex-direction: column; gap: 2px">
+                <span class="td-card-title">ダミー</span>
+                <span class="td-card-sub">空のオブジェクト</span>
+              </div>
+            </div>
+
+            <div class="node node-core" style="left: 4px; top: 65px; width: 112px; height: 42px; z-index: 4">テストコード</div>
+            <div class="node node-hero" style="left: 238px; top: 62px; width: 112px; height: 48px; z-index: 5">テスト対象</div>
+
+            <svg class="canvas" viewBox="0 0 632 156" style="z-index: 6">
+              <!-- テストコード → テスト対象 -->
+              <path d="M 124 86 L 230 86" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="124" cy="86" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <!-- テスト対象とダミーの間：呼び出されないことを示す点線＋×（ダミーカード 8px 手前まで） -->
+              <line x1="358" y1="86" x2="395" y2="86" stroke="#8e949e" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="3 3" />
+              <line x1="415" y1="86" x2="452" y2="86" stroke="#8e949e" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="3 3" />
+              <path d="M 400 81 L 410 91 M 410 81 L 400 91" fill="none" stroke="#676a70" stroke-width="1.35" stroke-linecap="round" />
+            </svg>
+
+            <div class="anno ink" style="left: 120px; top: 60px; width: 114px; text-align: center; z-index: 6">実行(金額, ダミー)</div>
+            <div class="anno" style="left: 364px; top: 60px; width: 82px; text-align: center; z-index: 6">呼ばれない</div>
+          </div>
+          <figcaption>図 2：ダミーは引数合わせのために渡すだけで、実行中に呼び出されない</figcaption>
+        </figure>
+
+        <!-- 2. スタブ -->
+        <h4>2. スタブ（Stub）</h4>
+        <p class="body">
+          スタブは、テスト対象からの問い合わせに対して、あらかじめ決めておいた固定の値を返す代役である。為替レート取得や現在時刻のように実行のたびに変わる外部入力を一定に固定することで、テスト結果の再現性を保てる。
+        </p>
+
+        <figure>
+          <div class="diagram base" style="height: 160px">
+            <span class="outer-cap" style="left: 432px; top: 8px; z-index: 3">スタブ系</span>
+            <div class="plane-ext-tint" style="left: 432px; top: 28px; width: 196px; height: 120px; z-index: 1">
+              <div class="td-box" style="left: 14px; top: 22px; width: 168px; height: 76px">
+                <span class="td-card-title">スタブ</span>
+                <span class="td-pill">固定値：150 円</span>
+              </div>
+            </div>
+
+            <div class="node node-core" style="left: 4px; top: 67px; width: 112px; height: 42px; z-index: 4">テストコード</div>
+            <div class="node node-hero" style="left: 196px; top: 64px; width: 112px; height: 48px; z-index: 5">テスト対象</div>
+
+            <svg class="canvas" viewBox="0 0 632 160" style="z-index: 6">
+              <!-- テストコード → テスト対象 -->
+              <path d="M 124 88 L 188 88" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="124" cy="88" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <!-- テスト対象 → スタブ（問い合わせ：スタブカード 8px 手前まで） -->
+              <path d="M 316 74 L 438 74" fill="none" stroke="#1c1b19" stroke-opacity="0.48" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="316" cy="74" r="2.6" fill="#ffffff" stroke="#858380" stroke-width="1.25" />
+
+              <!-- スタブ → テスト対象（固定の戻り値） -->
+              <path d="M 438 102 L 316 102" fill="none" stroke="#1c1b19" stroke-opacity="0.65" stroke-width="1.3" marker-end="url(#td-ink)" />
+              <circle cx="438" cy="102" r="2.6" fill="#ffffff" stroke="#64625f" stroke-width="1.25" />
+            </svg>
+
+            <div class="anno" style="left: 314px; top: 52px; width: 112px; text-align: center; z-index: 6">レート取得()</div>
+            <div class="anno" style="left: 124px; top: 66px; width: 64px; text-align: center; z-index: 6">実行</div>
+            <div class="anno ink" style="left: 314px; top: 110px; width: 112px; text-align: center; z-index: 6">150 円を返す</div>
+          </div>
+          <figcaption>図 3：スタブは問い合わせに対して常に固定の値を返し、呼び出し自体は検証しない</figcaption>
+        </figure>
+
+        <!-- 3. フェイク -->
+        <h4>3. フェイク（Fake）</h4>
+        <p class="body">
+          フェイクは、本番環境には向かないものの実際に動作する簡易な代替実装である。インメモリのデータベースのように内部で状態を保持できるため、保存したデータを後から読み出す一連の流れを高速に検証できる。呼び出し履歴の検証は行わないが、実行後にフェイク内部の最終状態を確かめる用途には広く用いられる。
+        </p>
+
+        <figure>
+          <div class="diagram base" style="height: 176px">
+            <span class="outer-cap" style="left: 420px; top: 8px; z-index: 3">スタブ系</span>
+            <div class="plane-ext-tint" style="left: 420px; top: 28px; width: 208px; height: 138px; z-index: 1">
+              <div class="td-box" style="left: 14px; top: 18px; width: 180px; height: 102px; gap: 7px">
+                <div style="text-align: center">
+                  <div class="td-card-title">フェイク</div>
+                  <div class="td-card-sub">インメモリ簡易 DB</div>
+                </div>
+                <!-- 5. 実線枠：隣接セルの簡易テーブル -->
+                <table class="td-mini-table">
+                  <tr><th>ID</th><th>状態</th></tr>
+                  <tr><td>#101</td><td>確定済</td></tr>
+                </table>
+              </div>
+            </div>
+
+            <div class="node node-core" style="left: 4px; top: 76px; width: 112px; height: 42px; z-index: 4">テストコード</div>
+            <div class="node node-hero" style="left: 186px; top: 73px; width: 112px; height: 48px; z-index: 5">テスト対象</div>
+
+            <svg class="canvas" viewBox="0 0 632 176" style="z-index: 6">
+              <!-- テストコード → テスト対象 -->
+              <path d="M 124 97 L 178 97" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="124" cy="97" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <!-- テスト対象 → フェイク（保存：フェイクカード 8px 手前まで） -->
+              <path d="M 306 82 L 426 82" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="306" cy="82" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <!-- フェイク → テスト対象（保存した値を返す） -->
+              <path d="M 426 112 L 306 112" fill="none" stroke="#1c1b19" stroke-opacity="0.65" stroke-width="1.3" marker-end="url(#td-ink)" />
+              <circle cx="426" cy="112" r="2.6" fill="#ffffff" stroke="#64625f" stroke-width="1.25" />
+            </svg>
+
+            <div class="anno" style="left: 122px; top: 75px; width: 58px; text-align: center; z-index: 6">実行</div>
+            <div class="anno" style="left: 304px; top: 60px; width: 110px; text-align: center; z-index: 6">保存(#101)</div>
+            <div class="anno ink" style="left: 300px; top: 120px; width: 118px; text-align: center; z-index: 6">取得結果：確定済</div>
+          </div>
+          <figcaption>図 4：フェイクは内部状態を持つ簡易実装として動作し、書き込みと読み出しを再現する</figcaption>
+        </figure>
+
+        <!-- 4. モック -->
+        <h4>4. モック（Mock）</h4>
+        <p class="body">
+          モックは、テスト対象から期待どおりの呼び出しが行われるかを自動検証する代役である。テストの実行前に「どのメソッドが何回呼ばれるはずか」という期待条件をモック自身へ設定しておき、実際の呼び出しが条件と一致しない場合にテストを失敗させる。
+        </p>
+
+        <figure>
+          <div class="diagram base" style="height: 218px">
+            <span class="outer-cap" style="left: 392px; top: 4px; z-index: 3">モック系</span>
+            <div class="shell-boundary" style="left: 392px; top: 24px; width: 236px; height: 184px; z-index: 1">
+              <div class="td-box" style="left: 14px; top: 16px; width: 208px; height: 74px">
+                <span class="td-card-title">モック</span>
+                <span class="td-slot">期待：送信() が 1 回</span>
+              </div>
+
+              <!-- 自動判定の分岐：合格（2. 影ありフラット） ／ 失敗（3. 斜線ハッチ塗り） -->
+              <div class="node node-std" style="left: 14px; top: 134px; width: 92px; height: 34px; font-size: 12px">合格</div>
+              <div class="node node-err-hatch" style="left: 126px; top: 134px; width: 96px; height: 34px; font-size: 12px"><span class="err-ko">失敗</span></div>
+            </div>
+
+            <div class="node node-core" style="left: 4px; top: 44px; width: 112px; height: 40px; z-index: 4">テストコード</div>
+            <div class="node node-hero" style="left: 172px; top: 136px; width: 112px; height: 46px; z-index: 5">テスト対象</div>
+
+            <svg class="canvas" viewBox="0 0 632 218" style="z-index: 6">
+              <!-- ① 期待を事前設定（テストコード → モック） -->
+              <path d="M 124 64 L 398 64" fill="none" stroke="#2374ab" stroke-width="1.3" marker-end="url(#td-ai)" />
+              <circle cx="124" cy="64" r="2.6" fill="#ffffff" stroke="#2374ab" stroke-width="1.3" />
+
+              <!-- ② 実行（テストコード → テスト対象） -->
+              <path d="M 60 92 L 60 149 Q 60 159 70 159 L 164 159" fill="none" stroke="#1c1b19" stroke-opacity="0.52" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="60" cy="92" r="2.6" fill="#ffffff" stroke="#7c7a77" stroke-width="1.25" />
+
+              <!-- ② 送信()（テスト対象 → モック） -->
+              <path d="M 292 159 L 330 159 Q 340 159 340 149 L 340 104 Q 340 94 350 94 L 398 94" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="292" cy="159" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <!-- ③ 自動判定（モック → 合格 ／ 失敗） -->
+              <path d="M 452 120 L 452 152" fill="none" stroke="#1c1b19" stroke-opacity="0.58" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="452" cy="120" r="2.4" fill="#ffffff" stroke="#706e6b" stroke-width="1.2" />
+
+              <path d="M 566 120 L 566 152" fill="none" stroke="#b23d2b" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#td-shu)" />
+              <circle cx="566" cy="120" r="2.4" fill="#ffffff" stroke="#b23d2b" stroke-width="1.2" />
+            </svg>
+
+            <div class="anno ai" style="left: 164px; top: 42px; width: 180px; text-align: center; z-index: 6">① 期待を事前設定</div>
+            <div class="anno" style="left: 72px; top: 138px; z-index: 6">② 実行</div>
+            <div class="anno ink" style="left: 292px; top: 136px; z-index: 6">② 送信()</div>
+            <div class="anno" style="left: 422px; top: 128px; z-index: 6">一致</div>
+            <div class="anno ai" style="left: 480px; top: 128px; width: 60px; text-align: center; z-index: 6">③ 自動判定</div>
+            <div class="anno shu" style="left: 575px; top: 128px; z-index: 6">不一致</div>
+          </div>
+          <figcaption>図 5：モックは実行前に期待条件を設定しておき、呼び出し結果を自動で判定する</figcaption>
+        </figure>
+
+        <!-- 5. スパイ -->
+        <h4>5. スパイ（Spy）</h4>
+        <p class="body">
+          スパイは、テスト対象から受けた呼び出しの回数や引数を内部の履歴へ記録しておく代役である。モックのように実行前へ期待条件を仕込むのではなく、処理を実行した後にテストコード側から履歴を取り出して期待どおりに呼ばれたかを検証する。
+        </p>
+
+        <figure>
+          <div class="diagram base" style="height: 204px">
+            <span class="outer-cap" style="left: 392px; top: 4px; z-index: 3">モック系</span>
+            <div class="shell-boundary" style="left: 392px; top: 24px; width: 236px; height: 170px; z-index: 1">
+              <div class="td-box" style="left: 14px; top: 22px; width: 208px; height: 126px; gap: 8px">
+                <span class="td-card-title">スパイ</span>
+                <!-- 5. 実線枠：記録された呼び出し履歴 -->
+                <table class="td-mini-table left">
+                  <tr><th>呼出履歴（記録）</th></tr>
+                  <tr><td>1. 送信("a@example.com")</td></tr>
+                </table>
+              </div>
+            </div>
+
+            <div class="node node-core" style="left: 4px; top: 44px; width: 112px; height: 40px; z-index: 4">テストコード</div>
+            <div class="node node-hero" style="left: 172px; top: 136px; width: 112px; height: 46px; z-index: 5">テスト対象</div>
+
+            <svg class="canvas" viewBox="0 0 632 204" style="z-index: 6">
+              <!-- ① 実行（テストコード → テスト対象） -->
+              <path d="M 60 92 L 60 149 Q 60 159 70 159 L 164 159" fill="none" stroke="#1c1b19" stroke-opacity="0.52" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="60" cy="92" r="2.6" fill="#ffffff" stroke="#7c7a77" stroke-width="1.25" />
+
+              <!-- ① 送信() を記録（テスト対象 → スパイ） -->
+              <path d="M 292 159 L 398 159" fill="none" stroke="#1c1b19" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#td-ink)" />
+              <circle cx="292" cy="159" r="2.6" fill="#ffffff" stroke="#767471" stroke-width="1.25" />
+
+              <!-- ② 事後に履歴を検証（テストコード → スパイ） -->
+              <path d="M 124 64 L 398 64" fill="none" stroke="#2374ab" stroke-width="1.3" marker-end="url(#td-ai)" />
+              <circle cx="124" cy="64" r="2.6" fill="#ffffff" stroke="#2374ab" stroke-width="1.3" />
+            </svg>
+
+            <div class="anno" style="left: 72px; top: 138px; z-index: 6">① 実行</div>
+            <div class="anno ink" style="left: 292px; top: 137px; width: 92px; text-align: center; z-index: 6">① 送信()</div>
+            <div class="anno ai" style="left: 164px; top: 42px; width: 180px; text-align: center; z-index: 6">② 事後に履歴を検証</div>
+          </div>
+          <figcaption>図 6：スパイは実行中の呼び出しを履歴へ記録し、実行後にテストコード側で検証する</figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>

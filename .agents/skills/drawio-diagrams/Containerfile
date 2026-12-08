@@ -1,0 +1,16 @@
+FROM docker.io/library/ubuntu:26.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+ARG DRAWIO_VERSION=32.8.0
+ARG TSUBURA_FONTS_VERSION=1.200
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates curl fontconfig libasound2t64 python3-brotli python3-fonttools python3-pil unzip xvfb \
+  && curl -fsSL -o /tmp/drawio.deb "https://github.com/jgraph/drawio-desktop/releases/download/v${DRAWIO_VERSION}/drawio-amd64-${DRAWIO_VERSION}.deb" \
+  && apt-get install -y --no-install-recommends /tmp/drawio.deb \
+  && curl -fsSL -o /tmp/tsubura-fonts.zip "https://github.com/sakikuroe/tsubura-fonts/releases/download/v${TSUBURA_FONTS_VERSION}/tsubura-fonts-${TSUBURA_FONTS_VERSION}.zip" \
+  && mkdir -p /usr/local/share/fonts/tsubura \
+  && unzip -q -j /tmp/tsubura-fonts.zip 'TsuburaSans-R30-*.ttf' 'OFL.txt' -d /usr/local/share/fonts/tsubura \
+  && fc-cache -f \
+  && rm -rf /tmp/drawio.deb /tmp/tsubura-fonts.zip /var/lib/apt/lists/*

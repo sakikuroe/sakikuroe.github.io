@@ -1,0 +1,511 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="style-template" name="図版デザイン 基準テンプレート">
+    <mxGraphModel dx="1000" dy="880" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="900" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tpl_hdr_title" value="図版デザイン 基準テンプレート" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_hdr_rule" value="" style="endArrow=none;html=1;strokeColor=#d5dce4;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="32" as="sourcePoint" />
+            <mxPoint x="920" y="32" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec1_title" value="1. 面の基本 5 パターン" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="0" y="46" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_cap" value="1. 影なしフラット" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="72" width="172" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_flat_a" value="領域 A" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;align=left;verticalAlign=top;spacingTop=8;spacingLeft=9;fontFamily=Tsubura Sans R30;fontSize=10.5;fontColor=#676a70;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="94" width="56" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_flat_b" value="領域 B" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e3f1fb;strokeColor=none;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1d618f;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="64" y="94" width="108" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_flat_c" value="領域 C" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=top;spacingTop=7;spacingLeft=10;fontFamily=Tsubura Sans R30;fontSize=10.5;fontColor=#676a70;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="74" y="124" width="88" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_cap" value="2. 影ありフラット" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="187" y="72" width="172" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="187" y="94" width="172" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_shadow_white" value="淡面上の白" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="199" y="103" width="148" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_shadow_tinted" value="白地直置き" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="187" y="148" width="172" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_shadow_soft" value="淡色強調" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e3f1fb;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="187" y="182" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_shadow_accent" value="濃色強調" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="277" y="182" width="82" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_cap" value="3. 斜線ハッチ" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="374" y="72" width="172" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="374" y="94" width="172" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_hatch_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fdeff1;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="388" y="131" width="144" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_hatch_fg" value="エラー・遅延" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillStyle=hatch;hachureGap=12;fillWeight=6;hachureAngle=-45;fillColor=#f2b8c0;fillOpacity=35;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="388" y="131" width="144" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_cap" value="4. 半透明面" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="561" y="72" width="172" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_bg_a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="561" y="94" width="57" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_bg_b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="675" y="94" width="58" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_row" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="561" y="124" width="172" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_row2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="561" y="170" width="172" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_translucent" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2374ab;fillOpacity=10;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="613" y="94" width="68" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_fg_label" value="保護区間" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="613" y="98" width="68" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="s5_cap" value="5. 実線枠" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="748" y="72" width="172" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="s5_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="748" y="94" width="172" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_surf_border" value="未着手・スロット" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#858e9a;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=12.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="764" y="131" width="140" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="sec2_l_title" value="2. 線種と端点" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="0" y="236" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sec2_r_title" value="3. 文字の階層" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="584" y="236" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="conn_norm_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="262" width="360" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="conn_norm_hdr" value="通常" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="12" y="268" width="120" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_s1" value="始点" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="14" y="292" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_t1" value="終点" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="194" y="292" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_edge_normal_solid" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=1;exitY=0.5;exitDx=8;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#676a70;strokeWidth=1.25;linecap=round;linejoin=round;" edge="1" parent="1" source="cn_s1" target="cn_t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_l1" value="実線・標準" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="260" y="294" width="90" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_s2" value="始点" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="14" y="326" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_t2" value="終点" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="194" y="326" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_edge_normal_accent" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=1;exitY=0.5;exitDx=8;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#2374ab;strokeWidth=1.35;linecap=round;linejoin=round;" edge="1" parent="1" source="cn_s2" target="cn_t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_l2" value="実線・強調" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="260" y="328" width="90" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_s3" value="始点" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="14" y="360" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_t3_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fdeff1;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="194" y="360" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_t3" value="異常" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillStyle=hatch;hachureGap=12;fillWeight=6;hachureAngle=-45;fillColor=#f2b8c0;fillOpacity=35;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="194" y="360" width="54" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_edge_normal_warn" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=1;exitY=0.5;exitDx=8;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#d0283d;strokeWidth=1.25;dashed=1;dashPattern=4 4;linecap=round;linejoin=round;" edge="1" parent="1" source="cn_s3" target="cn_t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cn_l3" value="破線・警告" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#a01b2d;" vertex="1" parent="1">
+          <mxGeometry x="260" y="362" width="90" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_edge_normal_ref" value="" style="endArrow=none;html=1;strokeColor=#2374ab;strokeOpacity=65;strokeWidth=1.25;dashed=1;dashPattern=4 4;linecap=round;linejoin=round;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="408" as="sourcePoint" />
+            <mxPoint x="246" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cn_l4" value="破線・基準線" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="260" y="398" width="90" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="conn_dense_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="374" y="262" width="190" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="conn_dense_hdr" value="高密度" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="386" y="268" width="120" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_b1" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#4f5257;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;" vertex="1" parent="1">
+          <mxGeometry x="390" y="300" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_b2" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;" vertex="1" parent="1">
+          <mxGeometry x="454" y="340" width="70" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_b3" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#858e9a;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="386" width="70" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_edge_dense_solid" value="" style="edgeStyle=none;rounded=1;arcSize=4;html=1;endArrow=open;endFill=0;endSize=5;strokeColor=#676a70;strokeWidth=1.1;linecap=round;linejoin=round;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="456" y="307" as="sourcePoint" />
+            <mxPoint x="466" y="338" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="466" y="307" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tpl_edge_dense_warn" value="" style="edgeStyle=none;rounded=1;arcSize=4;html=1;endArrow=open;endFill=0;endSize=5;strokeColor=#d0283d;strokeWidth=1.2;dashed=1;dashPattern=4 4;linecap=round;linejoin=round;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="526" y="347" as="sourcePoint" />
+            <mxPoint x="536" y="384" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="536" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="584" y="262" width="336" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_title" value="図のタイトル（16）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="598" y="270" width="308" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_hero" value="強調ノード（13.5）" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=13.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="598" y="298" width="168" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_node" value="通常ノード（13）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=13;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="598" y="331" width="308" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_multiline" value="2 行ラベル（13）&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#676a70&quot;&gt;補助表記（10.5）&lt;/span&gt;" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=13;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="598" y="355" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_multiline_accent" value="強調ラベル（12.5）&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#676a70&quot;&gt;補助表記（10.5）&lt;/span&gt;" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12.5;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="760" y="355" width="146" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_caption" value="見出し・注釈（11）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="598" y="400" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl_text_dense" value="高密度補助（10）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="598" y="416" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sec3_title" value="4. 標準配色テンプレート" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="0" y="456" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_n_hdr" value="無彩色（Neutral）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="482" width="240" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_white" value="白" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d5dce4;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_white_hex" value="#ffffff" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="0" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_50" value="50" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="92" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_50_hex" value="#f6f7f9" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="92" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_100" value="100" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="184" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_100_hex" value="#eaeef2" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="184" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_200" value="200" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d5dce4;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="276" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_200_hex" value="#d5dce4" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="276" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_400" value="400" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#858e9a;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="368" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_400_hex" value="#858e9a" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="368" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_500" value="500" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#676a70;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="460" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_500_hex" value="#676a70" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="460" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_600" value="600" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#4f5257;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="552" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_600_hex" value="#4f5257" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="552" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_700" value="700" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#373b42;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="644" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_700_hex" value="#373b42" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="644" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_900" value="900" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#1c1b19;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="736" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_900_hex" value="#1c1b19" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="736" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_shadow" value="影 10%" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="828" y="502" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_neutral_shadow_hex" value="#1c2026 10%" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="828" y="532" width="86" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_b_hdr" value="ベース青（Blue）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="556" width="240" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_50" value="50" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f2f8fd;strokeColor=#e3f1fb;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="0" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_50_hex" value="#f2f8fd" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="0" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_100" value="100" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e3f1fb;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="116" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_100_hex" value="#e3f1fb" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="116" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_200" value="200" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#c4e1f5;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#164a6e;" vertex="1" parent="1">
+          <mxGeometry x="232" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_200_hex" value="#c4e1f5" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="232" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_300" value="300" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#92c4e6;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#164a6e;" vertex="1" parent="1">
+          <mxGeometry x="348" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_300_hex" value="#92c4e6" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="348" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_500" value="500" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#3a8ec4;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="464" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_500_hex" value="#3a8ec4" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="464" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_600" value="600" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="580" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_600_hex" value="#2374ab" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="580" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_700" value="700" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#1d618f;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="696" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_700_hex" value="#1d618f" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="696" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_800" value="800" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#164a6e;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="812" y="576" width="108" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_blue_800_hex" value="#164a6e" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="812" y="606" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_e_hdr" value="追加 6 色相" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="630" width="240" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="652" width="296" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_title" value="赤（Red）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="10" y="658" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_light" value="淡" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fdeff1;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#a01b2d;" vertex="1" parent="1">
+          <mxGeometry x="10" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_light_hex" value="#fdeff1" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="10" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_mid" value="中" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f2b8c0;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="80" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_mid_hex" value="#f2b8c0" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="80" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_main" value="主" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d0283d;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_main_hex" value="#d0283d" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="150" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_deep" value="濃" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#a01b2d;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="220" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_red_deep_hex" value="#a01b2d" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="220" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="312" y="652" width="296" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_title" value="琥珀（Amber）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="322" y="658" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_light" value="淡" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fff0e5;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#924500;" vertex="1" parent="1">
+          <mxGeometry x="322" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_light_hex" value="#fff0e5" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="322" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_mid" value="中" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffc393;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="392" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_mid_hex" value="#ffc393" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="392" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_main" value="主" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ff8f00;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="462" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_main_hex" value="#ff8f00" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="462" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_deep" value="濃" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#924500;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="532" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_amber_deep_hex" value="#924500" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="532" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="624" y="652" width="296" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_title" value="黄（Yellow）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="634" y="658" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_light" value="淡" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fef8de;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#935921;" vertex="1" parent="1">
+          <mxGeometry x="634" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_light_hex" value="#fef8de" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="634" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_mid" value="中" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffd183;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="704" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_mid_hex" value="#ffd183" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="704" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_main" value="主" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f2d040;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="774" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_main_hex" value="#f2d040" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="774" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_deep" value="濃" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#935921;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="844" y="679" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_yellow_deep_hex" value="#935921" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="844" y="713" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="748" width="296" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_title" value="緑（Green）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="10" y="754" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_light" value="淡" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e9f8f1;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#08633e;" vertex="1" parent="1">
+          <mxGeometry x="10" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_light_hex" value="#e9f8f1" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="10" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_mid" value="中" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#86d4b3;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="80" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_mid_hex" value="#86d4b3" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="80" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_main" value="主" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#0a8754;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_main_hex" value="#0a8754" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="150" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_deep" value="濃" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#08633e;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="220" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_green_deep_hex" value="#08633e" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="220" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="312" y="748" width="296" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_title" value="紫（Purple）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="322" y="754" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_light" value="淡" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f7f0fd;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#712eb0;" vertex="1" parent="1">
+          <mxGeometry x="322" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_light_hex" value="#f7f0fd" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="322" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_mid" value="中" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d7b8f5;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="392" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_mid_hex" value="#d7b8f5" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="392" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_main" value="主" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#9146cf;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="462" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_main_hex" value="#9146cf" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="462" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_deep" value="濃" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#712eb0;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="532" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_purple_deep_hex" value="#712eb0" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="532" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#eaeef2;strokeWidth=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="624" y="748" width="296" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_title" value="桃（Rose）" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="634" y="754" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_light" value="淡" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fdf0f6;strokeColor=#eaeef2;strokeWidth=1;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#9e195b;" vertex="1" parent="1">
+          <mxGeometry x="634" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_light_hex" value="#fdf0f6" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="634" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_mid" value="中" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f7b2d3;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="704" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_mid_hex" value="#f7b2d3" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="704" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_main" value="主" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d4267c;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="774" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_main_hex" value="#d4267c" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="774" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_deep" value="濃" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#9e195b;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=10.5;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="844" y="775" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pal_rose_deep_hex" value="#9e195b" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=9.5;fontColor=#676a70;" vertex="1" parent="1">
+          <mxGeometry x="844" y="809" width="64" height="14" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

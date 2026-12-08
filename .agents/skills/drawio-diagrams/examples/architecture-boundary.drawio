@@ -1,0 +1,55 @@
+<mxfile host="65bd71144e">
+    <diagram id="architecture-boundary" name="境界での検証と型変換">
+        <mxGraphModel dx="177" dy="172" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cap_ext" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#676a70;" value="外部" vertex="1">
+                    <mxGeometry height="18" width="60" x="4" y="2" as="geometry"/>
+                </mxCell>
+                <mxCell id="cap_sys" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#676a70;" value="システム" vertex="1">
+                    <mxGeometry height="18" width="80" x="204" y="2" as="geometry"/>
+                </mxCell>
+                <mxCell id="plane_ext" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" value="" vertex="1">
+                    <mxGeometry height="208" width="140" x="4" y="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="plane_boundary" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e3f1fb;strokeColor=none;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;fontFamily=Tsubura Sans R30;fontSize=11;fontStyle=1;fontColor=#1d618f;pointerEvents=0;" value="境界" vertex="1">
+                    <mxGeometry height="208" width="424" x="204" y="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="plane_inner" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;fontFamily=Tsubura Sans R30;fontSize=11;fontColor=#676a70;pointerEvents=0;" value="内部" vertex="1">
+                    <mxGeometry height="162" width="196" x="416" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_raw" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=13;fontColor=#1c1b19;" value="生の入力" vertex="1">
+                    <mxGeometry height="40" width="112" x="18" y="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_err_bg" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fdeff1;strokeColor=none;pointerEvents=0;" value="" vertex="1">
+                    <mxGeometry height="40" width="112" x="18" y="158" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_err" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillStyle=hatch;hachureGap=12;fillWeight=6;hachureAngle=-45;fillColor=#f2b8c0;fillOpacity=35;strokeColor=none;fontFamily=Tsubura Sans R30;fontSize=13;fontColor=#1c1b19;" value="エラー" vertex="1">
+                    <mxGeometry height="40" width="112" x="18" y="158" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_validate" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=13.5;fontStyle=1;fontColor=#ffffff;" value="検証と型変換" vertex="1">
+                    <mxGeometry height="48" width="124" x="220" y="114" as="geometry"/>
+                </mxCell>
+                <mxCell id="node_core" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=13;fontColor=#1c1b19;" value="中核のロジック" vertex="1">
+                    <mxGeometry height="40" width="156" x="436" y="118" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge_in" edge="1" parent="1" source="node_raw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=1;exitY=0.5;exitDx=8;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.25;entryDx=-8;entryDy=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#676a70;strokeWidth=1.25;linecap=round;linejoin=round;" target="node_validate" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge_err" edge="1" parent="1" source="node_validate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=0;exitY=0.75;exitDx=-8;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=8;entryDy=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#d0283d;strokeWidth=1.25;dashed=1;dashPattern=4 4;linecap=round;linejoin=round;" target="node_err" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge_ok" edge="1" parent="1" source="node_validate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=1;exitY=0.5;exitDx=8;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#4f5257;strokeWidth=1.35;linecap=round;linejoin=round;" target="node_core" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="anno_ok" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Tsubura Sans R30;fontSize=11;fontStyle=1;fontColor=#4f5257;" value="有効な型" vertex="1">
+                    <mxGeometry height="18" width="68" x="356" y="114" as="geometry"/>
+                </mxCell>
+                <mxCell id="anno_err" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Tsubura Sans R30;fontSize=11;fontStyle=1;fontColor=#a01b2d;" value="不正な値" vertex="1">
+                    <mxGeometry height="18" width="68" x="141" y="186" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
