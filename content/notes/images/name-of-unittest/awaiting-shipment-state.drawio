@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="awaiting-shipment-state" name="条件の組み合わせに業務上の名前を与える前後">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h_t" value="&lt;b&gt;見直す前&lt;/b&gt;　各テストが同じ 3 つの条件を並べる" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11.5;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r_t" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="24" width="640" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c00" value="支払い済み" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="16" y="40" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c01" value="未キャンセル" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="106" y="40" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c02" value="在庫確保" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="196" y="40" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="res0" value="発送できる" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="224" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="a0" value="" style="rounded=1;arcSize=10;html=1;exitPerimeter=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;linecap=round;linejoin=round;strokeColor=#676a70;strokeWidth=1.25;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=8;exitDy=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;" edge="1" parent="1" source="c02" target="res0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="支払い済み" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="16" y="84" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="未キャンセル" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="106" y="84" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="在庫確保" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="196" y="84" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="res1" value="配送ラベルを発行できる" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="400" y="84" width="224" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="rounded=1;arcSize=10;html=1;exitPerimeter=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;linecap=round;linejoin=round;strokeColor=#676a70;strokeWidth=1.25;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=8;exitDy=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;" edge="1" parent="1" source="c12" target="res1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_b" value="&lt;b&gt;見直した後&lt;/b&gt;　条件の組み合わせに業務上の名前を与える" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11.5;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="156" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r_b" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="640" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="grp" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="16" y="196" width="120" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="g0" value="支払い済み" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="24" y="204" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" value="未キャンセル" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="24" y="240" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="在庫確保" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="24" y="276" width="104" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="st" value="発送待ち&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#e3f1fb&quot;&gt;awaiting_shipment&lt;/span&gt;" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=13;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="208" y="228" width="124" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="rb0" value="発送できる" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="400" y="200" width="224" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="rb1" value="配送ラベルを発行できる" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="400" y="272" width="224" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ag" value="" style="rounded=1;arcSize=10;html=1;exitPerimeter=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;linecap=round;linejoin=round;strokeColor=#676a70;strokeWidth=1.25;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=8;exitDy=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;" edge="1" parent="1" source="grp" target="st">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ab0" value="" style="rounded=1;arcSize=10;html=1;exitPerimeter=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;linecap=round;linejoin=round;strokeColor=#2374ab;strokeWidth=1.35;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=8;exitDy=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;" edge="1" parent="1" source="st" target="rb0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ab1" value="" style="rounded=1;arcSize=10;html=1;exitPerimeter=0;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;linecap=round;linejoin=round;strokeColor=#2374ab;strokeWidth=1.35;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=8;exitDy=0;entryX=0;entryY=0.5;entryDx=-8;entryDy=0;" edge="1" parent="1" source="st" target="rb1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cp_l" value="&lt;b&gt;判定のテスト&lt;/b&gt;　3 つの条件が揃うと発送待ちになる" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="16" y="318" width="330" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp_r" value="&lt;b&gt;振る舞いのテスト&lt;/b&gt;　状態名だけで書く" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="400" y="318" width="224" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

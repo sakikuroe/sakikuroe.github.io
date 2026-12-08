@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="test-identifier-layers" name="テスト識別子の 3 層構造とそれぞれの役割">
+    <mxGraphModel dx="800" dy="400" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Top identifier bar (632px: 112 + 20 + 280 + 20 + 200) -->
+        <mxCell id="seg_mod" value="shipping::tests" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontStyle=1;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="112" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_1" value="::" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="112" y="0" width="20" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="seg_fn" value="phone_number_is_normalized_to_digits_only" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#2374ab;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="132" y="0" width="280" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_2" value="::" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="412" y="0" width="20" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="seg_case" value="case_3_with_parentheses" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e3f1fb;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="432" y="0" width="200" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Outside top-left headings (上置き見出し) -->
+        <mxCell id="h_mod" value="モジュール階層" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="0" y="102" width="90" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_fn" value="テスト関数名" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1d618f;" vertex="1" parent="1">
+          <mxGeometry x="216" y="102" width="90" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="h_case" value="ケース名" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;fontFamily=Tsubura Sans R30;align=left;verticalAlign=middle;fontSize=11;fontColor=#4f5257;" vertex="1" parent="1">
+          <mxGeometry x="432" y="102" width="90" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- Bottom 3 equal-width panels (200px each, 16px gaps, centers 100 / 316 / 532) -->
+        <mxCell id="p_mod" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="124" width="200" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="b_mod" value="機能・対象を分類&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#4f5257&quot;&gt;cargo test shipping::&lt;/span&gt;" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="14" y="142" width="172" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_fn" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#e3f1fb;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="216" y="124" width="200" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="b_fn" value="1 つの振る舞い（語彙を統一）&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#4f5257&quot;&gt;cargo test phone_number&lt;/span&gt;" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=11.5;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="230" y="142" width="172" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_case" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eaeef2;strokeColor=none;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="432" y="124" width="200" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="b_case" value="入力パターンの差分&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#4f5257&quot;&gt;cargo test with_parentheses&lt;/span&gt;" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;shadow=1;shadowOffsetX=2;shadowOffsetY=2;shadowBlur=0;shadowColor=#1c2026;shadowOpacity=10;fontFamily=Tsubura Sans R30;fontSize=12;fontColor=#1c1b19;" vertex="1" parent="1">
+          <mxGeometry x="446" y="142" width="172" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors (all enter bottom panels dead-center entryX=0.5, jogs aligned at y=76) -->
+        <mxCell id="e_mod" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=8;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=-8;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#4f5257;strokeWidth=1.25;linecap=round;linejoin=round;" edge="1" parent="1" source="seg_mod" target="p_mod">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="56" y="76" />
+              <mxPoint x="100" y="76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fn" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=8;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=-8;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#2374ab;strokeWidth=1.35;linecap=round;linejoin=round;" edge="1" parent="1" source="seg_fn" target="p_fn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="272" y="76" />
+              <mxPoint x="316" y="76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_case" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=8;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=-8;entryPerimeter=0;startArrow=oval;startFill=0;startSize=5;endArrow=open;endFill=0;endSize=7;strokeColor=#4f5257;strokeWidth=1.25;linecap=round;linejoin=round;" edge="1" parent="1" source="seg_case" target="p_case">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
