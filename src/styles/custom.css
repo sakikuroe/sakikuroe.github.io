@@ -4,7 +4,7 @@
  */
 
 /* ---- Webフォント ----
-   Rounded Noto Sans/Code CJK JP (https://github.com/sakikuroe/rounded-noto-sans-cjk)
+   Tsubura Sans R30 / Tsubura Mono R30 (https://github.com/sakikuroe/tsubura-fonts)
    フォントが収録する全文字を unicode-range で分割した woff2 を自前配信する。
    @font-face の定義は scripts/subset-fonts.sh が生成する fonts.css にあり、
    ここから読み込む。ページに出てくる文字を含むファイルだけがダウンロード
@@ -19,10 +19,10 @@
 /* ---- 基本トーン ---- */
 :root {
   --pico-font-family-sans-serif:
-    'Rounded Noto Sans CJK JP', system-ui, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans CJK JP',
+    'Tsubura Sans R30', system-ui, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans CJK JP',
     sans-serif, var(--pico-font-family-emoji);
   --pico-font-family-monospace:
-    'Rounded Noto Code CJK JP', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
+    'Tsubura Mono R30', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace,
     var(--pico-font-family-emoji);
   --pico-line-height: 1.8; /* 和文向けに行間を広めに */
   --pico-border-radius: 0.15rem;
@@ -411,7 +411,7 @@ article table caption {
    飛ばして OS の明朝体に落ちる。本文と書体を揃えるため CJK フォントを
    指定する。この span には日本語しか入らないので KaTeX_Main は不要 */
 .katex .cjk_fallback {
-  font-family: 'Rounded Noto Sans CJK JP', sans-serif;
+  font-family: 'Tsubura Sans R30', sans-serif;
 }
 
 /* 水平線 = 場面転換。前後を大きく空ける */

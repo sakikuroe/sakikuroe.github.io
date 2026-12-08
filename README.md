@@ -32,7 +32,7 @@ Astro + Pico.css による個人サイト。`content/` 配下に Markdown を置
 
 ## Web フォント
 
-本文は [Rounded Noto Sans/Code CJK JP](https://github.com/sakikuroe/rounded-noto-sans-cjk)
+本文は [Tsubura Sans R30 / Tsubura Mono R30](https://github.com/sakikuroe/tsubura-fonts)
 を自前配信する。フォントが収録する全文字を `unicode-range` で分割した woff2 群
 (`scripts/subset-fonts.sh` が生成) を置き、ブラウザにはページに出てくる文字を含む
 ファイルだけを取得させる。分割の境界は Google Fonts が Noto Sans JP に使っている

@@ -19,7 +19,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates curl unzip python3 python3-venv \
   && rm -rf /var/lib/apt/lists/*
 RUN python3 -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir fonttools brotli
-ARG FONT_URL=https://github.com/sakikuroe/rounded-noto-sans-cjk/releases/download/v0.1.0/rounded-noto-sans-cjk-v0.1.0.zip
+ARG FONT_URL=https://github.com/sakikuroe/tsubura-fonts/releases/download/v1.300/tsubura-fonts-1.300.zip
 RUN curl -fsSL -o /tmp/fonts.zip "$FONT_URL" \
   && mkdir -p /tmp/fonts \
   && unzip -q /tmp/fonts.zip -d /tmp/fonts

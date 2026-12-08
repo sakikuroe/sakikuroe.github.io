@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OTF を Web 配信用の woff2 に変換する。
+# フォント (TTF/OTF) を Web 配信用の woff2 に変換する。
 #
 # フォントが収録する全文字を unicode-range で分割して配信する。ブラウザは
 # ページに出てくる文字を含むファイルだけを取得するため、全字を配信しても実際の
@@ -18,7 +18,7 @@
 # 併せて @font-face 群を書いた fonts.css も生成する。この CSS が woff2 を
 # 相対パスで参照するので、Vite がハッシュ付き URL に解決してくれる。
 #
-# 使い方: subset-fonts.sh <OTFのあるディレクトリ> <出力ディレクトリ>
+# 使い方: subset-fonts.sh <フォントのあるディレクトリ> <出力ディレクトリ>
 # 必要コマンド: python3 (fonttools + brotli)
 set -euo pipefail
 
@@ -39,10 +39,10 @@ src_dir, out_dir, ranges_path = (Path(p) for p in sys.argv[1:4])
 
 # ファイル名から @font-face の font-family / font-weight を決める
 FACES = {
-    'RoundedNotoSansCJKJP-Regular': ('Rounded Noto Sans CJK JP', 400),
-    'RoundedNotoSansCJKJP-Bold': ('Rounded Noto Sans CJK JP', 700),
-    'RoundedNotoCodeCJKJP-Regular': ('Rounded Noto Code CJK JP', 400),
-    'RoundedNotoCodeCJKJP-Bold': ('Rounded Noto Code CJK JP', 700),
+    'TsuburaSans-R30-Regular': ('Tsubura Sans R30', 400),
+    'TsuburaSans-R30-Bold': ('Tsubura Sans R30', 700),
+    'TsuburaMono-R30-Regular': ('Tsubura Mono R30', 400),
+    'TsuburaMono-R30-Bold': ('Tsubura Mono R30', 700),
 }
 
 # 先頭に必ず置くチャンク。和文の本文は必ずこの範囲を使うので、この 1 ファイルは
@@ -99,7 +99,7 @@ base = {cp for lo, hi in BASE_RANGES for cp in range(lo, hi + 1)}
 jobs = []  # (otf, ラベル, コードポイント集合)
 chunks_of = {}  # otf.stem -> [(ラベル, コードポイント集合)]
 cmap_of = {}  # otf.stem -> フォントが収録する全コードポイント
-for otf in sorted(src_dir.glob('*.otf')):
+for otf in sorted([*src_dir.glob('*.ttf'), *src_dir.glob('*.otf')]):
     if otf.stem not in FACES:
         print(f'スキップ (対象外): {otf.stem}', file=sys.stderr)
         continue
