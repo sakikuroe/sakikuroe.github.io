@@ -3,7 +3,7 @@ FROM docker.io/library/ubuntu:26.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 ARG DRAWIO_VERSION=32.8.0
-ARG TSUBURA_FONTS_VERSION=1.200
+ARG TSUBURA_FONTS_VERSION=1.300
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates curl fontconfig libasound2t64 python3-brotli python3-fonttools python3-pil unzip xvfb \
